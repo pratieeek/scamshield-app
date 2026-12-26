@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -108,6 +108,46 @@ footer .spacer{margin-right:auto}
   .scale{grid-template-columns:1fr 1fr}
   .scale div{border-top:1px solid var(--line)}
 }
+
+/* interactive demo */
+.demo{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:start}
+.demo-panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.demo-panel label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin-bottom:8px}
+.demo textarea{width:100%;min-height:132px;resize:vertical;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:12px;font:inherit;font-size:14px;line-height:1.55}
+.demo textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;cursor:pointer}
+.chip:hover{color:var(--text);border-color:#3a4048}
+.chip[aria-pressed="true"]{color:var(--text);border-color:var(--accent)}
+.demo-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{background:var(--accent);color:#fff;border:0;font:inherit;font-weight:600;font-size:14px;padding:10px 18px;border-radius:8px;cursor:pointer}
+.btn:hover{background:#35b578}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.count{color:var(--faint);font-size:12.5px;margin-left:auto}
+.score-row{display:flex;align-items:baseline;gap:12px}
+.score-num{font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.score-band{font-weight:650}
+.meter{height:8px;background:var(--panel2);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:14px 0 18px}
+.meter i{display:block;height:100%;width:0;background:var(--accent);transition:width .45s ease,background .45s ease}
+.flags{list-style:none;margin:0 0 14px;padding:0}
+.flags li{border-top:1px solid var(--line);padding:9px 0;color:var(--muted);font-size:13.5px}
+.flags li b{color:var(--text);font-weight:600}
+.next-step{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:12px 14px;font-size:13.5px;color:var(--muted)}
+.next-step b{color:var(--text)}
+.empty{color:var(--faint);font-size:14px;padding:18px 0}
+.dl-card.recommended{border-color:var(--accent)}
+.rec-tag{display:none;color:var(--accent-text);font-size:12px;font-weight:650;margin:0 0 8px}
+.dl-card.recommended .rec-tag{display:block}
+.copy-btn{background:none;border:1px solid var(--line);color:var(--muted);border-radius:6px;font:inherit;font-size:12px;padding:2px 8px;cursor:pointer;margin-left:6px}
+.copy-btn:hover{color:var(--text)}
+.checklist{list-style:none;padding:0;margin:0}
+.checklist li{padding:8px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+.checklist label{display:flex;gap:10px;cursor:pointer;align-items:flex-start}
+.checklist input{margin-top:4px;accent-color:var(--accent)}
+@media(max-width:820px){.demo{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -116,6 +156,7 @@ footer .spacer{margin-right:auto}
 <img src="images/icon-192.png" alt="">
 <div class="wordmark">ScamShield <span>v1.0.4</span></div>
 <nav>
+<a href="#try">Try it</a>
 <a href="#how">How it works</a>
 <a href="#features">Features</a>
 <a href="#results">Results</a>
@@ -134,7 +175,8 @@ ScamShield gives a <strong>risk score from 0 to 100</strong>, explains every red
 in plain English, and tells you the <strong>safe next step</strong> — in seconds,
 entirely on your device.</p>
 <div class="cta-row">
-<a class="cta" href="#download">Download ScamShield</a>
+<a class="cta" href="#try">Try the demo</a>
+<a class="cta secondary" href="#download">Download ScamShield</a>
 <a class="cta secondary" href="https://github.com/pratieeek/scamshield-app/blob/main/USER-GUIDE.md">Read the user guide</a>
 </div>
 <p class="trust"><b>Nothing uploaded while checking.</b> Works offline.
@@ -145,6 +187,45 @@ Built by Prateek Rai for family members who get these messages every day.</p>
 <figcaption>A fake PayPal message, scored and explained. The message never left the device.</figcaption>
 </figure>
 </div></div>
+
+
+<section id="try"><div class="wrap">
+<h2>Try it here</h2>
+<p class="sub">A simplified demo that runs in this page — nothing you type is sent anywhere.
+The installed app checks far more patterns, sender context and screenshots.</p>
+<div class="demo">
+<div class="demo-panel">
+<label for="demo-text">Suspicious message</label>
+<textarea id="demo-text" maxlength="2000" placeholder="Paste a suspicious SMS, email or chat message here…"></textarea>
+<div class="chips" role="group" aria-label="Example messages">
+<button type="button" class="chip" data-example="0">Fake PayPal</button>
+<button type="button" class="chip" data-example="1">KYC freeze</button>
+<button type="button" class="chip" data-example="2">Parcel fee</button>
+<button type="button" class="chip" data-example="3">Job deposit</button>
+<button type="button" class="chip" data-example="4">Normal bank alert</button>
+</div>
+<div class="demo-actions">
+<button type="button" class="btn" id="demo-check" disabled>Check message</button>
+<button type="button" class="btn ghost" id="demo-clear">Clear</button>
+<span class="count" id="demo-count">0 / 2000</span>
+</div>
+<p class="note" style="margin-top:12px">Demo only — never paste a real OTP, PIN, password or card number anywhere, including here.</p>
+</div>
+<div class="demo-panel" aria-live="polite">
+<div id="demo-empty" class="empty">Pick an example or paste a message, then press <b>Check message</b>.</div>
+<div id="demo-result" hidden>
+<div class="score-row"><span class="score-num" id="demo-score">0</span><span class="score-band" id="demo-band"></span></div>
+<div class="meter" role="progressbar" aria-label="Demo risk score" aria-valuemin="0" aria-valuemax="100" id="demo-meter"><i id="demo-bar"></i></div>
+<ul class="flags" id="demo-flags"></ul>
+<div class="next-step" id="demo-next"></div>
+<div class="demo-actions" style="margin-top:14px">
+<button type="button" class="btn ghost" id="demo-copy">Copy warning for family</button>
+<span class="count" id="demo-copied" role="status"></span>
+</div>
+</div>
+</div>
+</div>
+</div></section>
 
 <section id="how"><div class="wrap">
 <h2>How it works</h2>
@@ -170,17 +251,17 @@ Built by Prateek Rai for family members who get these messages every day.</p>
 <a href="https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.4">official v1.0.4 release</a> —
 never from a link someone sent you. There is no iPhone or iPad app yet; beware look-alikes.</p>
 <div class="dl-grid">
-<div class="dl-card"><h3>Windows</h3><p class="req">Windows 10/11, 64-bit · installer (.exe)</p>
+<div class="dl-card" data-platform="windows"><p class="rec-tag">Recommended for this device</p><h3>Windows</h3><p class="req">Windows 10/11, 64-bit · installer (.exe)</p>
 <a class="main" href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.4/scamshield-1.0.4-windows-x64-setup.exe">Download for Windows</a>
 <p class="alt">Ignore the .msi unless IT asks for it.</p></div>
-<div class="dl-card"><h3>macOS</h3><p class="req">macOS 11+ · choose your chip (Apple menu → About This Mac)</p>
+<div class="dl-card" data-platform="mac"><p class="rec-tag">Recommended for this device</p><h3>macOS</h3><p class="req">macOS 11+ · choose your chip (Apple menu → About This Mac)</p>
 <a class="main" href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.4/scamshield-1.0.4-macos-arm64.dmg">Download — Apple Silicon</a>
 <p class="alt"><a href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.4/scamshield-1.0.4-macos-intel.dmg">Intel Mac build</a></p></div>
-<div class="dl-card"><h3>Android</h3><p class="req">Android 7+ · most phones use arm64</p>
+<div class="dl-card" data-platform="android"><p class="rec-tag">Recommended for this device</p><h3>Android</h3><p class="req">Android 7+ · most phones use arm64</p>
 <a class="main" href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.4/scamshield-1.0.4-android-arm64.apk">Download for Android</a>
 <p class="alt">Older 32-bit: <a href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.4/scamshield-1.0.4-android-armv7.apk">armv7</a> ·
 Chromebook/emulator: <a href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.4/scamshield-1.0.4-android-x86_64.apk">x86_64</a></p></div>
-<div class="dl-card"><h3>Linux</h3><p class="req">AppImage (double-click) or .deb for Ubuntu/Debian</p>
+<div class="dl-card" data-platform="linux"><p class="rec-tag">Recommended for this device</p><h3>Linux</h3><p class="req">AppImage (double-click) or .deb for Ubuntu/Debian</p>
 <a class="main" href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.4/scamshield-1.0.4-linux.AppImage">Download AppImage</a>
 <p class="alt"><a href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.4/scamshield-1.0.4-linux.deb">.deb package</a> ·
 <a href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.4/scamshield-1.0.4.tar.gz">tar.gz + install script</a></p></div>
@@ -191,8 +272,8 @@ Windows SmartScreen will warn (<em>More info → Run anyway</em>), macOS Gatekee
 will warn (right-click → <em>Open</em>), and Android will ask to allow installs
 from your browser. Only continue if you downloaded from this page, and verify the
 file against <a href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.4/SHA256SUMS.txt">SHA256SUMS.txt</a>
-(<code>certutil -hashfile &lt;file&gt; SHA256</code> on Windows,
-<code>shasum -a 256 &lt;file&gt;</code> on Mac, <code>sha256sum &lt;file&gt;</code> on Linux).
+(<code>certutil -hashfile &lt;file&gt; SHA256</code><button type="button" class="copy-btn" data-copy="certutil -hashfile <file> SHA256">Copy</button> on Windows,
+<code>shasum -a 256 &lt;file&gt;</code><button type="button" class="copy-btn" data-copy="shasum -a 256 <file>">Copy</button> on Mac, <code>sha256sum &lt;file&gt;</code><button type="button" class="copy-btn" data-copy="sha256sum <file>">Copy</button> on Linux).
 A mismatch means delete the file and do not install it.</p></div>
 <p class="note" style="margin-top:14px">Updates: the app checks for a newer version once a week (version number only — no message data) and tells you; it never updates silently. Screenshot checking uses on-device text detection where available, or Tesseract on desktop — the app shows the exact install command if it is missing.</p>
 </div></section>
@@ -254,5 +335,101 @@ A mismatch means delete the file and do not install it.</p></div>
 </div>
 <div class="wrap" style="margin-top:10px"><span>Never share OTP, PIN or CVV with anyone. No analytics or cookies on this page.</span></div>
 </footer>
+
+<script>
+(function(){
+"use strict";
+var examples=[
+"PayPal: Your account has been limited. Verify your identity within 24 hours at paypa1-secure-login.example or your account will be closed.",
+"Dear customer, your bank account will be frozen today. Complete KYC immediately and share the OTP sent to your phone to avoid suspension.",
+"Your parcel could not be delivered. Pay a small redelivery fee now at parcel-track-fee.example to reschedule delivery.",
+"Congratulations, you are selected for a remote job, no interview needed. Pay a refundable deposit for equipment before joining.",
+"Bank alert: Rs 500 was debited from your account. If this was not you, call the number on the back of your card. Never share your OTP with anyone."
+];
+var rules=[
+[/\botp\b|one[- ]time (code|password)|verification code/i,22,"Asks for a code","Real banks and companies never ask you to share an OTP or verification code."],
+[/kyc|account (will be )?(frozen|blocked|suspended|closed|limited)|verify your identity/i,20,"Account threat","Freeze/block threats push you to act before you can think or check."],
+[/within 24 hours|immediately|today|urgent|act now|expires/i,12,"Urgency pressure","A tight deadline is a classic pressure trick."],
+[/https?:\/\/|www\.|[a-z0-9-]+\.(example|top|xyz|click|online|site|info)\b/i,16,"Link in the message","Do not open it. Go to the official app or type the real website yourself."],
+[/paypa1|paypai|g00gle|micros0ft|amaz0n|secure-login|verify-|-verify/i,22,"Look-alike name or link","The name or address imitates a real brand with small changes."],
+[/pay|fee|deposit|refundable|gift card|scan (the|this) qr|upi/i,16,"Money request","Fees, deposits and gift-card payments are common scam endings."],
+[/no interview|selected for|remote job|work from home/i,12,"Too-easy job offer","Real employers interview you and never charge you to start."],
+[/parcel|delivery|redelivery|customs/i,10,"Delivery story","Parcel and customs messages are a very common scam script."],
+[/do not tell|keep (this|it) secret|confidential/i,16,"Secrecy pressure","Being told to hide it from family or colleagues is a red flag."],
+[/guaranteed returns|double your|private (trading|investment) group/i,20,"Guaranteed profit","No real investment can guarantee returns."]
+];
+var text=document.getElementById("demo-text"),check=document.getElementById("demo-check"),
+count=document.getElementById("demo-count"),empty=document.getElementById("demo-empty"),
+result=document.getElementById("demo-result"),scoreEl=document.getElementById("demo-score"),
+bandEl=document.getElementById("demo-band"),bar=document.getElementById("demo-bar"),
+meter=document.getElementById("demo-meter"),flagsEl=document.getElementById("demo-flags"),
+nextEl=document.getElementById("demo-next"),lastSummary="";
+function refresh(){count.textContent=text.value.length+" / 2000";check.disabled=!text.value.trim();}
+text.addEventListener("input",refresh);
+document.querySelectorAll("[data-example]").forEach(function(b){
+ b.addEventListener("click",function(){
+  document.querySelectorAll("[data-example]").forEach(function(x){x.setAttribute("aria-pressed","false");});
+  b.setAttribute("aria-pressed","true");text.value=examples[+b.dataset.example];refresh();run();
+ });
+});
+document.getElementById("demo-clear").addEventListener("click",function(){
+ text.value="";refresh();result.hidden=true;empty.hidden=false;
+ document.querySelectorAll("[data-example]").forEach(function(x){x.setAttribute("aria-pressed","false");});
+ text.focus();
+});
+function band(score){
+ if(score>=65)return["High risk","#d9534f","Do not click, reply or pay. Contact the company through its official app or a number you already trust, and warn family about this message."];
+ if(score>=40)return["Risky","#e07b39","Do not click or pay yet. Verify through the official app or website you type yourself — never through this message."];
+ if(score>=18)return["Some warning signs","#d9a441","Slow down. Check who really sent it and verify through an official channel before acting."];
+ return["No strong signals found","#2ea36b","No strong signals in this demo — that is never a guarantee. Still never share an OTP, PIN or CVV with anyone."];
+}
+function run(){
+ var value=text.value.trim();if(!value)return;
+ var score=0,found=[];
+ rules.forEach(function(r){if(r[0].test(value)){score+=r[1];found.push(r);}});
+ if(/never share your otp/i.test(value)){score=Math.max(0,score-22);found=found.filter(function(r){return r[2]!=="Asks for a code";});}
+ score=Math.min(100,score);
+ var b=band(score);
+ empty.hidden=true;result.hidden=false;
+ scoreEl.textContent=score;bandEl.textContent=b[0]+" · demo score";
+ bar.style.width=score+"%";bar.style.background=b[1];
+ meter.setAttribute("aria-valuenow",score);
+ flagsEl.textContent="";
+ if(!found.length){
+  var li=document.createElement("li");li.textContent="No common scam patterns matched in this simplified demo.";
+  flagsEl.appendChild(li);
+ }else found.forEach(function(r){
+  var li=document.createElement("li"),strong=document.createElement("b");
+  strong.textContent=r[2]+". ";li.appendChild(strong);
+  li.appendChild(document.createTextNode(r[3]));flagsEl.appendChild(li);
+ });
+ nextEl.textContent="";var nb=document.createElement("b");nb.textContent="Safe next step: ";
+ nextEl.appendChild(nb);nextEl.appendChild(document.createTextNode(b[2]));
+ lastSummary="ScamShield demo: "+score+"/100 ("+b[0]+"). Safe next step: "+b[2];
+}
+check.addEventListener("click",run);
+text.addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&e.key==="Enter")run();});
+document.getElementById("demo-copy").addEventListener("click",function(){
+ var done=document.getElementById("demo-copied");
+ function ok(){done.textContent="Copied.";}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastSummary).then(ok,function(){done.textContent="Copy failed — select the text manually.";});}
+ else done.textContent="Copy is not available in this browser.";
+});
+document.querySelectorAll(".copy-btn").forEach(function(b){
+ b.addEventListener("click",function(){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(b.dataset.copy).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy";},1600);});
+  }
+ });
+});
+var ua=navigator.userAgent||"",platform="";
+if(/Android/i.test(ua))platform="android";
+else if(/Windows/i.test(ua))platform="windows";
+else if(/Macintosh|Mac OS X/i.test(ua))platform="mac";
+else if(/Linux/i.test(ua))platform="linux";
+if(platform){var card=document.querySelector('[data-platform="'+platform+'"]');if(card)card.classList.add("recommended");}
+refresh();
+})();
+</script>
 </body>
 </html>
