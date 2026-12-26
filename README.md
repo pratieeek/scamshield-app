@@ -10,7 +10,7 @@ Paste a suspicious SMS, link, screenshot or job offer and get a
 **scam risk score (0–100)**, the red flags explained in plain English,
 and the safe next step — entirely on your device.
 
-[![Release](https://img.shields.io/badge/release-v1.0.0-16a34a)](https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.0)
+[![Release](https://img.shields.io/badge/release-v1.0.1-16a34a)](https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.1)
 [![Offline](https://img.shields.io/badge/offline-nothing%20uploaded-111827)](PRIVACY.md)
 [![Held-out](https://img.shields.io/badge/held--out-80%25%20recall%20%C2%B7%200%20false%20alarms-blue)](#honest-results)
 
@@ -18,7 +18,7 @@ Built by **Prateek Rai** · International · Free to install and use
 
 <img src="images/scamshield-demo.gif" width="820" alt="ScamShield demo: paste a message, get a risk score with red flags">
 
-**[⬇ Download ScamShield v1.0.0](https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.0)**
+**[⬇ Download ScamShield v1.0.1](https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.1)**
 · **[User Guide](USER-GUIDE.md)** · **[Privacy](PRIVACY.md)** · **[Terms](TERMS.md)**
 
 </div>
@@ -60,13 +60,13 @@ old hardware. No account, no uploads.
 
 | Platform | File | Notes |
 |---|---|---|
-| Windows 10/11 (64-bit) | `scamshield-1.0.0-windows-x64-setup.exe` | **Unsigned** — see warning below |
-| macOS 11+ (Apple Silicon) | `scamshield-1.0.0-macos-arm64.dmg` | **Unsigned / not notarised** — see warning below |
-| Android 7+ | `scamshield-1.0.0-android.apk` | Debug-signed, not a Play Store build |
-| Linux | `scamshield-1.0.0.tar.gz` / `.zip` | Native GTK app, install script below |
+| Windows 10/11 (64-bit) | `scamshield-1.0.1-windows-x64-setup.exe` | **Unsigned** — see warning below |
+| macOS 11+ (Apple Silicon) | `scamshield-1.0.1-macos-arm64.dmg` | **Unsigned / not notarised** — see warning below |
+| Android 7+ | `scamshield-1.0.1-android.apk` | Debug-signed, not a Play Store build |
+| Linux | `scamshield-1.0.1.tar.gz` / `.zip` | Native GTK app, install script below |
 
 All files are on the
-[v1.0.0 release](https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.0).
+[v1.0.1 release](https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.1).
 
 > ⚠️ **Unsigned builds — read before installing.** The Windows and
 > macOS builds are not code-signed yet (signing certificates and
@@ -81,12 +81,12 @@ All files are on the
 
 ## Install (Linux desktop app)
 
-1. Download `scamshield-1.0.0.tar.gz` (or `.zip`) from the
-   [latest release](https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.0).
+1. Download `scamshield-1.0.1.tar.gz` (or `.zip`) from the
+   [latest release](https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.1).
 2. Extract it, then:
 
 ```bash
-cd scamshield-1.0.0
+cd scamshield-1.0.1
 ./install.sh     # user install: app grid + `scamshield` command, no sudo
 scamshield       # launch
 ./install.sh --uninstall
@@ -98,7 +98,7 @@ Screenshot OCR (optional): `sudo apt install tesseract-ocr`
 
 ## Honest results
 
-- **140/140 tests** in the private source repository
+- **147/147 tests** in the private source repository
 - **Held-out evaluation** (60 fresh cases, never tuned on):
   **80% recall, 0 false alarms**. Six subtle single-signal scams
   still score low — documented, not hidden
@@ -138,7 +138,7 @@ on-device. See [PRIVACY.md](PRIVACY.md).
 verify through the official app/website you type yourself.
 
 **Windows / macOS / Android?** Unsigned builds are on the
-[v1.0.0 release](https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.0)
+[v1.0.1 release](https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.1)
 — see the unsigned-build warning in [Download](#download). Signed /
 store builds come later.
 

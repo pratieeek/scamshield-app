@@ -1,6 +1,6 @@
 # ScamShield User Guide
 
-By **Prateek Rai** · v1.0.0
+By **Prateek Rai** · v1.0.1
 
 ## 1. Check a message (30 seconds)
 1. Copy the suspicious SMS, email, WhatsApp/Telegram message, link or job offer. **Do not click the link.**
@@ -13,19 +13,19 @@ By **Prateek Rai** · v1.0.0
    - **65–100 High risk** — do not click, reply, pay, or share codes.
 5. Follow the **Safe next step** shown in the result.
 
-![ScamShield v1.0.0 result](images/scamshield-app.png)
+![ScamShield v1.0.1 result](images/scamshield-app.png)
 
 ## 2. Which download do I choose?
-Download **only** from https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.0
-- **Windows 10/11 (64-bit):** `scamshield-1.0.0-windows-x64-setup.exe` — choose this one. (The `.msi` is only for IT-managed installs.)
-- **Mac with Apple Silicon (M1/M2/M3/M4):** `scamshield-1.0.0-macos-arm64.dmg`. Intel Macs are **not** supported yet.
-- **Android (arm64, most phones from ~2017):** `scamshield-1.0.0-android.apk`.
-- **Linux (GNOME/GTK4):** `scamshield-1.0.0.tar.gz`, then `./install.sh` (no sudo).
+Download **only** from https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.1
+- **Windows 10/11 (64-bit):** `scamshield-1.0.1-windows-x64-setup.exe` — choose this one. (The `.msi` is only for IT-managed installs.)
+- **Mac with Apple Silicon (M1/M2/M3/M4):** `scamshield-1.0.1-macos-arm64.dmg`. Intel Macs are **not** supported yet.
+- **Android (arm64, most phones from ~2017):** `scamshield-1.0.1-android.apk`.
+- **Linux (GNOME/GTK4):** `scamshield-1.0.1.tar.gz`, then `./install.sh` (no sudo).
 - **iPhone/iPad:** no app yet. Do not install look-alike apps claiming to be ScamShield.
 
 ### Verify your download (checksum, 1 minute)
 1. Download `SHA256SUMS.txt` from the same release.
-2. Windows: `certutil -hashfile scamshield-1.0.0-windows-x64-setup.exe SHA256` · Mac/Linux: `shasum -a 256 <file>` / `sha256sum <file>` · Android: use a file-hash app, or skip only if you downloaded from the link above.
+2. Windows: `certutil -hashfile scamshield-1.0.1-windows-x64-setup.exe SHA256` · Mac/Linux: `shasum -a 256 <file>` / `sha256sum <file>` · Android: use a file-hash app, or skip only if you downloaded from the link above.
 3. The long code printed must match the line for your file in `SHA256SUMS.txt` exactly. If it differs, delete the file — do not install it.
 
 ### Install warnings (unsigned builds) — troubleshooting
