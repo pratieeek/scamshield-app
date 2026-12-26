@@ -56,6 +56,29 @@ old hardware. No account, no uploads.
 |---|---|
 | ![ScamShield empty state](images/scamshield-empty.png) | ![ScamShield result](images/scamshield-app.png) |
 
+## Download
+
+| Platform | File | Notes |
+|---|---|---|
+| Windows 10/11 (64-bit) | `scamshield-1.0.0-windows-x64-setup.exe` | **Unsigned** — see warning below |
+| macOS 11+ (Apple Silicon) | `scamshield-1.0.0-macos-arm64.dmg` | **Unsigned / not notarised** — see warning below |
+| Android 7+ | `scamshield-1.0.0-android.apk` | Debug-signed, not a Play Store build |
+| Linux | `scamshield-1.0.0.tar.gz` / `.zip` | Native GTK app, install script below |
+
+All files are on the
+[v1.0.0 release](https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.0).
+
+> ⚠️ **Unsigned builds — read before installing.** The Windows and
+> macOS builds are not code-signed yet (signing certificates and
+> Apple notarisation cost money), and the Android APK is not from
+> Google Play. Your system will warn you: Windows SmartScreen
+> ("Windows protected your PC" → *More info → Run anyway*), macOS
+> Gatekeeper (right-click the app → *Open*, or System Settings →
+> Privacy & Security → *Open Anyway*), Android ("install unknown
+> apps" permission for your browser/files app). Only download from
+> this repository's releases — never from a link someone sent you.
+> That rule protects you from fake "ScamShield" downloads too.
+
 ## Install (Linux desktop app)
 
 1. Download `scamshield-1.0.0.tar.gz` (or `.zip`) from the
@@ -100,9 +123,10 @@ or password into a report.
 
 ## System requirements
 
-- Linux desktop (GNOME/Zorin/Ubuntu family tested), 64-bit
-- Python 3 with GTK4/WebKit (already present on GNOME desktops)
-- Optional: `tesseract-ocr` for screenshot checking
+- Windows 10/11 64-bit, macOS 11+ (Apple Silicon), Android 7+, or
+  Linux desktop (GNOME/Zorin/Ubuntu family tested), 64-bit
+- Linux: Python 3 with GTK4/WebKit (already present on GNOME desktops)
+- Optional on Linux: `tesseract-ocr` for screenshot checking
 - No account, no internet needed to check messages
 
 ## FAQ
@@ -113,9 +137,10 @@ on-device. See [PRIVACY.md](PRIVACY.md).
 **Can it guarantee safety?** No. It flags known scam patterns; always
 verify through the official app/website you type yourself.
 
-**Windows / macOS / Android?** Cross-platform builds are prepared in
-the private source repository and will be published here when signed
-builds are ready.
+**Windows / macOS / Android?** Unsigned builds are on the
+[v1.0.0 release](https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.0)
+— see the unsigned-build warning in [Download](#download). Signed /
+store builds come later.
 
 ## Support
 

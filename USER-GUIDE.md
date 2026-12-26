@@ -58,5 +58,20 @@ verify through the official app or website that **you** type yourself —
 never through a link in the message. Never share OTP, PIN or CVV.
 
 ## Install
-See the [README](README.md#install-linux-desktop-app) for Linux desktop app
-instructions.
+
+Download from the
+[v1.0.0 release](https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.0)
+only — never from a link in a message.
+
+- **Windows:** `scamshield-1.0.0-windows-x64-setup.exe`
+- **macOS (Apple Silicon):** `scamshield-1.0.0-macos-arm64.dmg`
+- **Android:** `scamshield-1.0.0-android.apk`
+- **Linux:** see the [README](README.md#install-linux-desktop-app)
+
+> ⚠️ **These builds are unsigned.** Windows SmartScreen, macOS
+> Gatekeeper and Android will warn you before installing
+> (SmartScreen: *More info → Run anyway*; macOS: right-click →
+> *Open*; Android: allow "install unknown apps" for your
+> browser/files app). This is expected until signed/store builds
+> are published — but it is also exactly what a fake download
+> would ask, so only proceed for files from this repository.
