@@ -19,7 +19,7 @@ Built by **Prateek Rai** · International · Free to install and use
 <img src="images/scamshield-demo.gif" width="820" alt="ScamShield demo: paste a message, get a risk score with red flags">
 
 **[⬇ Download ScamShield v1.0.0](https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.0)**
-· **[User Guide](USER-GUIDE.md)** · **[Privacy](PRIVACY.md)**
+· **[User Guide](USER-GUIDE.md)** · **[Privacy](PRIVACY.md)** · **[Terms](TERMS.md)**
 
 </div>
 
@@ -113,7 +113,7 @@ the official app/website you type yourself. Never share OTP/PIN/CVV.
   sends nothing. Recent checks stay in on-device storage only.
 - Optional feedback/report sharing is explicit and consent-based,
   with redaction before anything leaves the device.
-- Details: [PRIVACY.md](PRIVACY.md)
+- Details: [Privacy Policy](PRIVACY.md) · [Terms & Conditions](TERMS.md)
 
 ## Feedback
 

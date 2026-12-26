@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>ScamShield — Privacy Policy</title>
+<meta name="description" content="ScamShield runs entirely on your device. Nothing you paste is uploaded.">
+<link rel="icon" href="images/icon-192.png">
+<style>:root{--bg:#101214;--panel:#17191d;--border:#262a30;--text:#e9ebee;--muted:#9aa3ad;--faint:#828c98;--accent:#2ea36b;--radius:10px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.topbar{height:52px;display:flex;align-items:center;gap:10px;padding:0 18px;border-bottom:1px solid var(--border);background:var(--panel);position:sticky;top:0}
+.topbar img{width:26px;height:26px}.wordmark{font-size:15px;font-weight:650}.wordmark span{color:var(--muted);font-weight:500}
+.topbar nav{margin-left:auto;display:flex;gap:16px}.topbar nav a{color:var(--muted);text-decoration:none;font-size:13px}.topbar nav a:hover{color:var(--text)}
+main{max-width:760px;margin:0 auto;padding:24px 18px 30px}
+h1{font-size:22px;font-weight:650;letter-spacing:-.015em;margin:0 0 10px}
+h2{font-size:15px;font-weight:650;margin:26px 0 4px}
+p,li,td{color:var(--muted)}strong{color:var(--text)}
+blockquote{background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:var(--radius);padding:12px 16px;margin:16px 0}
+blockquote p{margin:0}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13px}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--panel);color:var(--text)}
+hr{border:0;border-top:1px solid var(--border);margin:24px 0}
+a{color:#7cc7a4}a:hover{color:var(--text)}
+.meta{color:var(--faint);font-size:13px}
+footer{max-width:760px;margin:0 auto;padding:0 18px 26px;font-size:12px;color:var(--faint)}
+footer a{color:var(--muted)}</style></head><body>
+<header class="topbar"><img src="images/icon-192.png" alt=""><div class="wordmark">ScamShield <span>· privacy policy</span></div>
+<nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="index.html">Back to ScamShield</a></nav></header>
+<main>
+<h1>ScamShield — Privacy Policy</h1>
+<p class="meta"><strong>Effective date:</strong> 26 December 2026</p>
+<p class="meta"><strong>Version:</strong> 1.0</p>
+<p class="meta"><strong>Developer:</strong> Prateek Rai (&quot;ScamShield&quot;, &quot;we&quot;, &quot;us&quot;)</p>
+<p class="meta"><strong>Contact:</strong> prateekrai607@gmail.com</p>
+<p>ScamShield is a scam-message checker designed to work <strong>entirely on your device</strong>. This policy explains, in plain English, what data the app handles, what never leaves your device, and the two optional actions that can send data — only when you explicitly choose to.</p>
+<blockquote><p><strong>The short version:</strong> No account. No analytics. No advertising. Nothing you paste is uploaded. Checking works offline. The only data that can ever leave your device is feedback you press <em>Send</em> on, or a redacted report you preview, consent to, and send.</p></blockquote>
+<hr>
+<h2>1. What stays on your device</h2>
+<p>The following is processed locally and is <strong>never uploaded</strong> by ScamShield:</p>
+<table><tr><th>Data</th><th>How it is handled</th></tr><tr><td>Messages, links and job offers you paste</td><td>Analysed by the on-device rule engine; never sent anywhere</td></tr><tr><td>Screenshots you check</td><td>Read by on-device OCR (Tesseract); the image never leaves the device</td></tr><tr><td>Phone numbers you check</td><td>Local shape analysis only; no lookup, no network</td></tr><tr><td>Recent checks (last 10)</td><td>Stored only in local storage on your device; clearable in one click</td></tr><tr><td>Family-mode and welcome-note preferences</td><td>Stored only on your device</td></tr><tr><td>Community reports you save</td><td>Stored only on your device, redacted; nothing is uploaded</td></tr></table>
+<p>The shipped app enforces this technically: its page policy forbids network connections while checking (<code>connect-src &#x27;none&#x27;</code>), pasted scam links are never opened by the app, and external navigation is refused by the desktop shell.</p>
+<h2>2. What ScamShield never does</h2>
+<ul><li>No accounts, sign-ups, or passwords.</li><li>No analytics, advertising, tracking pixels, or third-party scripts.</li><li>No sale, rental, or sharing of personal data with anyone.</li><li>No automatic or background sending of your messages, reports, or usage data.</li><li>No automatic training on your data.</li></ul>
+<h2>3. Optional data you may choose to send</h2>
+<p>Two features can send data, <strong>only</strong> when you explicitly act. In the current offline build, online sharing is switched off entirely; feedback works by opening your own email app.</p>
+<h2>3.1 Feedback (&quot;Contact dev / Feedback&quot;)</h2>
+<ul><li>Sent only when you press <strong>Send</strong>.</li><li>Contains the feedback type, your message, and — only if you choose to provide it — a reply email address.</li><li>Used solely to read, respond to, and improve ScamShield.</li><li><strong>Never</strong> used as training data and never shared for marketing.</li><li>Please never include a real OTP, PIN, CVV, password, or full card number in feedback.</li></ul>
+<h2>3.2 Consented scam reports (improving the checker)</h2>
+<ul><li>You first label a result (scam / legit / unsure), then see an exact <strong>redacted preview</strong>, tick a consent box, and press <strong>Send</strong>. Editing the message invalidates the preview and consent.</li><li>Redaction happens on your device and again on the server: codes, card and phone numbers, email addresses, payment/UPI IDs, and link paths/queries are removed. Only the scam domain host may be kept.</li><li>Reports carry <strong>no name and no email address</strong>.</li><li>Every report is reviewed by a human before it can be used to write a general detection rule. There is no automatic training.</li><li>If online sharing is not switched on in your build, the app tells you plainly and sends nothing.</li></ul>
+<h2>4. Copying a report or warning</h2>
+<p>&quot;Copy a scam report&quot; and &quot;warn others&quot; prepare redacted text locally for <strong>you</strong> to paste into an official channel (your bank, carrier, or national fraud-reporting service). ScamShield itself sends nothing in this flow; what you paste elsewhere is governed by that service&#x27;s privacy policy.</p>
+<h2>5. Rule updates</h2>
+<p>Scam patterns ship with the app as a versioned ruleset. Updates arrive with a new app version, or as a rules file you choose to import — never as silent background downloads, and never as a channel for collecting your data.</p>
+<h2>6. Security</h2>
+<ul><li>Checking is offline by design; there is no server copy of your messages to breach.</li><li>Pasted content is treated as hostile input: rendered as text only, length-capped, and never executed or opened.</li><li>If/when the optional feedback/report service is deployed, it is owner-only: hashed admin credentials, two-factor/IP restrictions, brute-force lockout, encryption at rest, and a tamper-evident audit log. Production mode refuses to start without these protections.</li><li>Downloads should only ever come from the official ScamShield release page. Current Windows/macOS/Android builds are unsigned, so your operating system will warn you before installing — see the download page for what to expect.</li></ul>
+<h2>7. Data retention</h2>
+<ul><li>On-device data (recent checks, preferences, saved reports) remains until you clear it in the app or uninstall.</li><li>Feedback you send is kept only as long as needed to handle it and improve the app, then deleted.</li><li>Approved, consented scam reports may be kept in redacted form to maintain and evaluate detection rules. Because reports carry no name or email, they cannot be linked back to you.</li></ul>
+<h2>8. Your choices and rights</h2>
+<ul><li>Use ScamShield fully without sending anything: checking, history, family mode, and report-copying all work offline.</li><li>Clear recent checks at any time in the app.</li><li>Withdraw consent by simply not sending — nothing is sent without your explicit action. For feedback you have already sent, email us to request access, correction, or deletion.</li><li>Depending on where you live, you may have additional rights under laws such as India&#x27;s DPDP Act, the GDPR, or similar regulations. Contact us and we will honour reasonable requests.</li></ul>
+<h2>9. Children</h2>
+<p>ScamShield is a general-audience safety tool and does not knowingly collect personal data from children. Family mode is designed so a trusted adult can help a family member check a message.</p>
+<h2>10. Changes to this policy</h2>
+<p>If this policy changes, the new version will be published with the app and on the download page, with the effective date updated above. Material changes to what is sent will never apply retroactively to data you sent under an earlier version.</p>
+<h2>11. Contact</h2>
+<p>Questions about privacy: <strong>prateekrai607@gmail.com</strong></p>
+<p>See also: <a href="terms.html">Terms &amp; Conditions</a> · <a href="https://github.com/pratieeek/scamshield-app/blob/main/USER-GUIDE.md">User Guide</a></p>
+<p>© 2026 Prateek Rai. ScamShield — private by design.</p>
+<p><a href="index.html">← Back to ScamShield</a></p>
+</main>
+<footer>ScamShield by Prateek Rai · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Conditions</a> · Private by design.</footer>
+</body></html>
