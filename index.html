@@ -56,7 +56,10 @@ footer{color:var(--muted);font-size:14px;margin-top:64px;border-top:1px solid va
 <p class="lead">Paste a suspicious SMS, link, screenshot or job offer and get a
 <strong>scam risk score (0–100)</strong>, the red flags explained in plain English,
 and the safe next step — in seconds, entirely on your device.</p>
-<p><a class="cta" href="https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.0">⬇ Download v1.0.0</a>
+<p><a class="cta" href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.0/scamshield-1.0.0-windows-x64-setup.exe">⬇ Windows</a>
+<a class="cta" href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.0/scamshield-1.0.0-macos-arm64.dmg">⬇ Mac (Apple Silicon)</a>
+<a class="cta" href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.0/scamshield-1.0.0-android.apk">⬇ Android</a>
+<a class="cta secondary" href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.0/scamshield-1.0.0.tar.gz">⬇ Linux</a>
 <a class="cta secondary" href="https://github.com/pratieeek/scamshield-app/blob/main/USER-GUIDE.md">Read the user guide</a></p>
 <p class="pills"><span>Offline</span><span>No account</span><span>Nothing uploaded</span><span>Free</span><span>Light on old laptops</span></p>
 <img class="demo" src="images/scamshield-demo.gif" alt="ScamShield demo: paste a message, get a risk score with red flags">
@@ -66,7 +69,7 @@ and the safe next step — in seconds, entirely on your device.</p>
 <p class="sub">Thirty seconds between a suspicious message and a safe decision.</p>
 <div class="grid">
 <div class="card"><div class="step">1</div><h3>Paste, don't click</h3><p>Copy the SMS, email, chat message, link or job offer — or drop in a screenshot. Never open the link first.</p></div>
-<div class="card"><div class="step">2</div><h3>Read the score</h3><p>0–24 safe, 25–49 caution, 50–100 high risk — with every red flag explained in plain English, no jargon.</p></div>
+<div class="card"><div class="step">2</div><h3>Read the score</h3><p>0–17 no strong signals (never a guarantee), 18–39 warning signs, 40–64 risky, 65–100 high risk — with every red flag explained in plain English, no jargon.</p></div>
 <div class="card"><div class="step">3</div><h3>Take the safe step</h3><p>Follow the safe next step, copy a warning for family, or prepare a redacted report for the official channel.</p></div>
 </div></section>
 
@@ -106,6 +109,9 @@ and the safe next step — in seconds, entirely on your device.</p>
 Android will warn before installing (SmartScreen: <em>More info → Run anyway</em>;
 macOS: right-click → <em>Open</em>; Android: allow “install unknown apps”).
 Only download from this repository — never from a link someone sent you.</p>
+<p class="sub"><strong>Choose one:</strong> Windows → the <code>.exe</code> (ignore the <code>.msi</code> unless IT asks). Mac → <code>.dmg</code>, <strong>Apple Silicon only, no Intel</strong>. Android → <code>.apk</code>, arm64 phones. Linux → <code>.tar.gz</code> (GNOME/GTK4). <strong>No iPhone/iPad app yet</strong> — beware look-alikes. Screenshot OCR is Linux-desktop only for now; elsewhere paste the text.</p>
+<p class="sub"><strong>Verify:</strong> download <a href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.0/SHA256SUMS.txt">SHA256SUMS.txt</a> and compare (<code>certutil -hashfile &lt;file&gt; SHA256</code> on Windows, <code>shasum -a 256 &lt;file&gt;</code> on Mac, <code>sha256sum &lt;file&gt;</code> on Linux). Mismatch = delete, don't install. Full steps in the user guide.</p>
+<p class="sub"><strong>Updates:</strong> no silent auto-update — check this page every few weeks and install the latest release from here only.</p>
 <h3>Linux</h3>
 <p class="sub">Native desktop app with its own window and app-grid entry. User install, no sudo, light on old hardware.</p>
 <pre>tar -xzf scamshield-1.0.0.tar.gz
@@ -117,7 +123,7 @@ Uninstall any time: <code>./install.sh --uninstall</code></p>
 </section>
 
 <section id="faq"><h2 class="sec">FAQ</h2>
-<details><summary>Does ScamShield upload my messages?</summary><p>No. Checking runs entirely on your device and works offline. Recent checks stay in on-device storage and can be cleared in one click. See the <a href="privacy.html">privacy policy</a>.</p></details>
+<details><summary>Does ScamShield upload my messages?</summary><p>No. Checking runs entirely on your device and works offline. Recent checks are off by default; if enabled, only a redacted snippet stays on-device and can be cleared in one click. See the <a href="privacy.html">privacy policy</a>.</p></details>
 <details><summary>Can it guarantee a message is safe?</summary><p>No tool can. ScamShield flags known scam patterns; new or subtle scams may score low. Always verify through the official app or website you type yourself — never through a link in the message.</p></details>
 <details><summary>What should I never share?</summary><p>OTP, PIN, CVV, passwords and card numbers — with anyone, ever. No bank or company needs them to “verify” you.</p></details>
 <details><summary>Is it free?</summary><p>Yes — free to install and use, no account, no ads.</p></details>

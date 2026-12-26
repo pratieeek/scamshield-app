@@ -27,7 +27,7 @@ ScamShield:
 | Messages, links and job offers you paste | Analysed by the on-device rule engine; never sent anywhere |
 | Screenshots you check | Read by on-device OCR (Tesseract); the image never leaves the device |
 | Phone numbers you check | Local shape analysis only; no lookup, no network |
-| Recent checks (last 10) | Stored only in local storage on your device; clearable in one click |
+| Recent checks (off by default) | Only if you turn them on: a redacted snippet (no codes/numbers/emails) in local storage; turning off or Clear history erases them |
 | Family-mode and welcome-note preferences | Stored only on your device |
 | Community reports you save | Stored only on your device, redacted; nothing is uploaded |
 
@@ -105,33 +105,20 @@ for collecting your data.
   your operating system will warn you before installing — see the
   download page for what to expect.
 
-## 7. Data retention
-
-- On-device data (recent checks, preferences, saved reports) remains
-  until you clear it in the app or uninstall.
-- Feedback you send is kept only as long as needed to handle it and
-  improve the app, then deleted.
-- Approved, consented scam reports may be kept in redacted form to
-  maintain and evaluate detection rules. Because reports carry no
-  name or email, they cannot be linked back to you.
+## 7. Data retention (concrete periods)
+- **Checks:** never leave the device; nothing to retain.
+- **Recent checks:** off by default; if enabled, redacted snippets stay until you clear them or turn the toggle off.
+- **Feedback email:** kept in the developer's mailbox for at most **12 months**, then deleted, unless an ongoing conversation needs it longer.
+- **Consented training reports:** the public build cannot send them (no server deployed). If/when the API launches, this policy will be updated *before* launch with the exact retention period; reports will be reviewed by a human and never sold.
+- **Website/downloads:** hosted on GitHub Pages/GitHub Releases; GitHub may log IP addresses and downloads under GitHub's own privacy policy. ScamShield adds no analytics or trackers.
 
 ## 8. Your choices and rights
-
-- Use ScamShield fully without sending anything: checking, history,
-  family mode, and report-copying all work offline.
-- Clear recent checks at any time in the app.
-- Withdraw consent by simply not sending — nothing is sent without
-  your explicit action. For feedback you have already sent, email us
-  to request access, correction, or deletion.
-- Depending on where you live, you may have additional rights under
-  laws such as India's DPDP Act, the GDPR, or similar regulations.
-  Contact us and we will honour reasonable requests.
+- Erase on-device data any time: **Clear history**, turn recent checks off, or uninstall.
+- To access or delete feedback you emailed, write to the contact address below from the same email; the developer will confirm and delete within **30 days** (usually much sooner). Identity is verified simply by replying from that address — never send ID documents, OTPs or passwords.
+- Depending on where you live you may also have rights under laws such as India's DPDP Act or the EU/UK GDPR, including complaining to your local data-protection authority.
 
 ## 9. Children
-
-ScamShield is a general-audience safety tool and does not knowingly
-collect personal data from children. Family mode is designed so a
-trusted adult can help a family member check a message.
+ScamShield is for users **13 and over** (or the minimum digital-consent age in your country, if higher). It collects no personal data from anyone, including children. Family mode is designed so a trusted adult can help a family member check a message. If you believe a child sent feedback, contact us and it will be deleted.
 
 ## 10. Changes to this policy
 

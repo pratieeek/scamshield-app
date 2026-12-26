@@ -23,7 +23,7 @@ ScamShield analyses messages, links, screenshots, job offers, and
 phone numbers **on your device** and shows a scam risk score
 (0–100), the red flags it found in plain English, and a suggested
 safe next step. It works offline, needs no account, and is free to
-install and use for personal purposes.
+install and use for personal, family, educational and small-team purposes. Schools, community groups and workplaces may use it to check messages; resale or bundling into a paid product needs written permission.
 
 ## 2. No guarantee — your judgement stays in charge
 
