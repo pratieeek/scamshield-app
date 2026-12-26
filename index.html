@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ScamShield — Check any message before you click</title>
@@ -47,7 +49,7 @@ footer{color:var(--muted);font-size:14px;margin-top:64px;border-top:1px solid va
 <body>
 <nav><div class="in"><img src="images/icon-192.png" alt=""><b>ScamShield</b>
 <a href="#how">How it works</a><a href="#features">Features</a><a href="#install">Install</a><a href="#faq">FAQ</a>
-<a href="https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.3">Download</a></div></nav>
+<a href="https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.4">Download</a></div></nav>
 <main>
 <div class="hero">
 <img class="logo" src="images/icon-192.png" alt="ScamShield logo">
@@ -56,10 +58,10 @@ footer{color:var(--muted);font-size:14px;margin-top:64px;border-top:1px solid va
 <p class="lead">Paste a suspicious SMS, link, screenshot or job offer and get a
 <strong>scam risk score (0–100)</strong>, the red flags explained in plain English,
 and the safe next step — in seconds, entirely on your device.</p>
-<p><a class="cta" href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.3/scamshield-1.0.3-windows-x64-setup.exe">⬇ Windows</a>
-<a class="cta" href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.3/scamshield-1.0.3-macos-arm64.dmg">⬇ Mac</a>
-<a class="cta" href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.3/scamshield-1.0.3-android.apk">⬇ Android</a>
-<a class="cta secondary" href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.3/scamshield-1.0.3.tar.gz">⬇ Linux</a>
+<p><a class="cta" href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.4/scamshield-1.0.4-windows-x64-setup.exe">⬇ Windows</a>
+<a class="cta" href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.4/scamshield-1.0.4-macos-arm64.dmg">⬇ Mac</a>
+<a class="cta" href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.4/scamshield-1.0.4-android-arm64.apk">⬇ Android</a>
+<a class="cta secondary" href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.4/scamshield-1.0.4.tar.gz">⬇ Linux</a>
 <a class="cta secondary" href="https://github.com/pratieeek/scamshield-app/blob/main/USER-GUIDE.md">Read the user guide</a></p>
 <p class="pills"><span>Offline</span><span>No account</span><span>Nothing uploaded</span><span>Free</span><span>Light on old laptops</span></p>
 <img class="demo" src="images/scamshield-demo.gif" alt="ScamShield demo: paste a message, get a risk score with red flags">
@@ -93,29 +95,29 @@ and the safe next step — in seconds, entirely on your device.</p>
 <section><h2 class="sec">Honest results</h2>
 <p class="sub">Measured, not marketed. A score is a warning signal, not a guarantee.</p>
 <div class="stats">
-<div class="card"><b>189/189</b><span>automated tests passing</span></div>
+<div class="card"><b>200/200</b><span>automated tests passing</span></div>
 <div class="card"><b>80%</b><span>recall on held-out scams</span></div>
 <div class="card"><b>0</b><span>false alarms on held-out legit messages</span></div>
 <div class="card"><b>0</b><span>uploads while checking</span></div>
 </div></section>
 
 <section id="install"><h2 class="sec">Install</h2>
-<p class="sub"><strong>Windows</strong> <code>scamshield-1.0.3-windows-x64-setup.exe</code> ·
-<strong>macOS (Apple Silicon + Intel)</strong> <code>scamshield-1.0.3-macos-arm64.dmg</code> ·
-<strong>Android</strong> <code>scamshield-1.0.3-android.apk</code> ·
-<strong>Linux</strong> <code>scamshield-1.0.3.tar.gz</code> — all on the
-<a href="https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.3">v1.0.3 release</a>.</p>
+<p class="sub"><strong>Windows</strong> <code>scamshield-1.0.4-windows-x64-setup.exe</code> ·
+<strong>macOS (Apple Silicon + Intel)</strong> <code>scamshield-1.0.4-macos-arm64.dmg</code> ·
+<strong>Android</strong> <code>scamshield-1.0.4-android-arm64.apk</code> ·
+<strong>Linux</strong> <code>scamshield-1.0.4.tar.gz</code> — all on the
+<a href="https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.4">v1.0.4 release</a>.</p>
 <p class="sub">⚠️ <strong>Unsigned builds:</strong> Windows SmartScreen, macOS Gatekeeper and
 Android will warn before installing (SmartScreen: <em>More info → Run anyway</em>;
 macOS: right-click → <em>Open</em>; Android: allow “install unknown apps”).
 Only download from this repository — never from a link someone sent you.</p>
 <p class="sub"><strong>Choose one:</strong> Windows → the <code>.exe</code> (ignore the <code>.msi</code> unless IT asks). Mac → <code>.dmg</code>, <strong>Apple Silicon or Intel — choose your chip</strong>. Android → arm64 <code>.apk</code> (armv7/x86_64 also on the release). Linux → AppImage (double-click) or .deb. <strong>No iPhone/iPad app yet</strong> — beware look-alikes. Screenshot OCR uses on-device text detection (Android/Chrome) or Tesseract on desktop — the app tells you the exact install command if missing.</p>
-<p class="sub"><strong>Verify:</strong> download <a href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.3/SHA256SUMS.txt">SHA256SUMS.txt</a> and compare (<code>certutil -hashfile &lt;file&gt; SHA256</code> on Windows, <code>shasum -a 256 &lt;file&gt;</code> on Mac, <code>sha256sum &lt;file&gt;</code> on Linux). Mismatch = delete, don't install. Full steps in the user guide.</p>
+<p class="sub"><strong>Verify:</strong> download <a href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.4/SHA256SUMS.txt">SHA256SUMS.txt</a> and compare (<code>certutil -hashfile &lt;file&gt; SHA256</code> on Windows, <code>shasum -a 256 &lt;file&gt;</code> on Mac, <code>sha256sum &lt;file&gt;</code> on Linux). Mismatch = delete, don't install. Full steps in the user guide.</p>
 <p class="sub"><strong>Updates:</strong> no silent auto-update — check this page every few weeks and install the latest release from here only.</p>
 <h3>Linux</h3>
 <p class="sub">Native desktop app with its own window and app-grid entry. User install, no sudo, light on old hardware.</p>
-<pre>tar -xzf scamshield-1.0.3.tar.gz
-cd scamshield-1.0.3
+<pre>tar -xzf scamshield-1.0.4.tar.gz
+cd scamshield-1.0.4
 ./install.sh
 scamshield</pre>
 <p>Optional screenshot OCR: <code>sudo apt install tesseract-ocr</code> ·

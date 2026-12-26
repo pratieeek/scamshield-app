@@ -3,7 +3,7 @@
 **Effective date:** 26 December 2026
 **Version:** 1.0
 **Developer:** Prateek Rai ("ScamShield", "we", "us")
-**Contact:** prateekrai607@gmail.com
+**Contact:** prateekrai607+scamshield@gmail.com
 
 ScamShield is a scam-message checker designed to work **entirely on
 your device**. This policy explains, in plain English, what data the
@@ -32,8 +32,10 @@ ScamShield:
 | Family-mode and welcome-note preferences | Stored only on your device |
 | Community reports you save | Stored only on your device, redacted; nothing is uploaded |
 
-The shipped app enforces this technically: its page policy forbids
-network connections while checking (`connect-src 'none'`), pasted
+The shipped app enforces this technically: its page policy allows network connections only to GitHub's
+public releases API for the update check
+(`connect-src https://api.github.com`) — checking itself sends
+nothing — pasted
 scam links are never opened by the app, and external navigation is
 refused by the desktop shell.
 
@@ -130,7 +132,7 @@ data you sent under an earlier version.
 
 ## 11. Contact
 
-Questions about privacy: **prateekrai607@gmail.com**
+Questions about privacy: **prateekrai607+scamshield@gmail.com**
 
 See also: [Terms & Conditions](TERMS.md) ·
 [User Guide](https://github.com/pratieeek/scamshield-app/blob/main/USER-GUIDE.md)

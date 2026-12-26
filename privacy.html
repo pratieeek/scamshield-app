@@ -5,7 +5,7 @@
 <meta name="referrer" content="no-referrer">
 <title>ScamShield — Privacy Policy</title>
 <meta name="description" content="ScamShield runs entirely on your device. Nothing you paste is uploaded, stored on a server, or tracked.">
-<link rel="icon" href="assets/logo.svg">
+<link rel="icon" href="images/icon-192.png">
 <style>:root{--bg:#101214;--panel:#17191d;--border:#262a30;--text:#e9ebee;--muted:#9aa3ad;--faint:#828c98;--accent:#2ea36b;--radius:10px}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -26,21 +26,21 @@ a{color:#7cc7a4}a:hover{color:var(--text)}
 .meta{color:var(--faint);font-size:13px}
 footer{max-width:760px;margin:0 auto;padding:0 18px 26px;font-size:12px;color:var(--faint)}
 footer a{color:var(--muted)}</style></head><body>
-<header class="topbar"><img src="assets/logo.svg" alt=""><div class="wordmark">ScamShield <span>· privacy policy</span></div>
-<nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="index.html">Back to the checker</a></nav></header>
+<header class="topbar"><img src="images/icon-192.png" alt=""><div class="wordmark">ScamShield <span>· privacy policy</span></div>
+<nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="index.html">Back to ScamShield home</a></nav></header>
 <main>
 <h1>ScamShield — Privacy Policy</h1>
 <p class="meta"><strong>Effective date:</strong> 26 December 2026</p>
 <p class="meta"><strong>Version:</strong> 1.0</p>
 <p class="meta"><strong>Developer:</strong> Prateek Rai (&quot;ScamShield&quot;, &quot;we&quot;, &quot;us&quot;)</p>
-<p class="meta"><strong>Contact:</strong> prateekrai607@gmail.com</p>
+<p class="meta"><strong>Contact:</strong> prateekrai607+scamshield@gmail.com</p>
 <p>ScamShield is a scam-message checker designed to work <strong>entirely on your device</strong>. This policy explains, in plain English, what data the app handles, what never leaves your device, and the two optional actions that can send data — only when you explicitly choose to.</p>
 <blockquote><p><strong>The short version:</strong> No account. No analytics. No advertising. Nothing you paste is uploaded. Checking works offline. The only data that can ever leave your device is feedback you press <em>Send</em> on, or a redacted report you preview, consent to, and send.</p></blockquote>
 <hr>
 <h2>1. What stays on your device</h2>
 <p>The following is processed locally and is <strong>never uploaded</strong> by ScamShield:</p>
 <table><tr><th>Data</th><th>How it is handled</th></tr><tr><td>Messages, links and job offers you paste</td><td>Analysed by the on-device rule engine; never sent anywhere</td></tr><tr><td>Screenshots you check</td><td>Read by on-device OCR (system Tesseract / browser text detection); the image never leaves the device</td></tr><tr><td>Update check</td><td>At most once a week on launch, or when you press "Check for updates": one request to GitHub for the latest version number; no message or account data sent</td></tr><tr><td>Phone numbers you check</td><td>Local shape analysis only; no lookup, no network</td></tr><tr><td>Recent checks (last 10)</td><td>Stored only in local storage on your device; clearable in one click</td></tr><tr><td>Family-mode and welcome-note preferences</td><td>Stored only on your device</td></tr><tr><td>Community reports you save</td><td>Stored only on your device, redacted; nothing is uploaded</td></tr></table>
-<p>The shipped app enforces this technically: its page policy forbids network connections while checking (<code>connect-src &#x27;none&#x27;</code>), pasted scam links are never opened by the app, and external navigation is refused by the desktop shell.</p>
+<p>The shipped app enforces this technically: its page policy allows network connections only to GitHub&#x27;s public releases API for the update check (<code>connect-src https://api.github.com</code>); checking itself sends nothing, pasted scam links are never opened by the app, and external navigation is refused by the desktop shell.</p>
 <h2>2. What ScamShield never does</h2>
 <ul><li>No accounts, sign-ups, or passwords.</li><li>No analytics, advertising, tracking pixels, or third-party scripts.</li><li>No sale, rental, or sharing of personal data with anyone.</li><li>No automatic or background sending of your messages, reports, or usage data.</li><li>No automatic training on your data.</li></ul>
 <h2>3. Optional data you may choose to send</h2>
@@ -64,10 +64,10 @@ footer a{color:var(--muted)}</style></head><body>
 <h2>10. Changes to this policy</h2>
 <p>If this policy changes, the new version will be published with the app and on the download page, with the effective date updated above. Material changes to what is sent will never apply retroactively to data you sent under an earlier version.</p>
 <h2>11. Contact</h2>
-<p>Questions about privacy: <strong>prateekrai607@gmail.com</strong></p>
+<p>Questions about privacy: <strong>prateekrai607+scamshield@gmail.com</strong></p>
 <p>See also: <a href="terms.html">Terms &amp; Conditions</a> · <a href="https://github.com/pratieeek/scamshield-app/blob/main/USER-GUIDE.md">User Guide</a></p>
 <p>© 2026 Prateek Rai. ScamShield — private by design.</p>
-<p><a href="index.html">← Back to the checker</a></p>
+<p><a href="index.html">← Back to ScamShield home</a></p>
 </main>
 <footer>ScamShield by Prateek Rai · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Conditions</a> · Private by design.</footer>
 </body></html>

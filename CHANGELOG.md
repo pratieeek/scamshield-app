@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.0.4 — security audit fixes (2026-12-26)
+
+- Ethical-hacker audit of our own app/server/website: fixed Linux
+  feedback email, redaction leaks (bare-domain tokens, labelled
+  passwords, PAN/IBAN/wallet, formatted phones), unicode/defanged
+  scam evasion, server audit-log flooding, rules-bundle ReDoS
+  bypass, OCR decompression-bomb/timeout guards, Tauri navigation
+  lock, extension session-only pending checks.
+- 200/200 tests; held-out recall honestly unchanged at 80%,
+  0 false alarms.
+
+
 ## v1.0.3 — paraphrase + platform update (2026-12-26)
 
 - Paraphrase-resistant detection: job-equipment, guaranteed-returns,

@@ -3,7 +3,7 @@
 **Effective date:** 26 December 2026
 **Version:** 1.0
 **Developer:** Prateek Rai ("ScamShield", "we", "us")
-**Contact:** prateekrai607@gmail.com
+**Contact:** prateekrai607+scamshield@gmail.com
 
 By downloading, installing, or using ScamShield (the "App"), you
 agree to these Terms & Conditions. If you do not agree, please do
@@ -147,7 +147,7 @@ in your country of residence.
 
 ## 12. Contact
 
-Questions about these Terms: **prateekrai607@gmail.com**
+Questions about these Terms: **prateekrai607+scamshield@gmail.com**
 
 See also: [Privacy Policy](PRIVACY.md) ·
 [User Guide](https://github.com/pratieeek/scamshield-app/blob/main/USER-GUIDE.md)
