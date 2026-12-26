@@ -55,7 +55,7 @@ h1{font-size:42px;line-height:1.15;letter-spacing:-.02em;margin:0 0 14px;font-we
 .trust b{color:var(--muted);font-weight:600}
 .hero-shot{margin:0}
 .hero-shot img{width:100%;display:block;border:1px solid var(--line);border-radius:12px}
-.hero-shot figcaption{color:var(--faint);font-size:12.5px;text-align:center;margin-top:8px}
+.hero-shot figcaption{color:var(--muted);font-size:13.5px;text-align:center;margin-top:10px}
 section{padding:52px 0;border-bottom:1px solid var(--line)}
 h2{font-size:24px;letter-spacing:-.015em;margin:0 0 6px;font-weight:650}
 .sub{color:var(--muted);margin:0 0 26px;max-width:700px}
@@ -115,6 +115,11 @@ footer .spacer{margin-right:auto}
 .demo-panel label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin-bottom:8px}
 .demo textarea{width:100%;min-height:132px;resize:vertical;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:12px;font:inherit;font-size:14px;line-height:1.55}
 .demo textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.sender-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.sender-grid .full{grid-column:1/-1}
+.demo input[type=text],.demo select{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:10px 12px;font:inherit;font-size:13.5px}
+.demo input[type=text]:focus,.demo select:focus{outline:2px solid var(--accent);outline-offset:1px}
+@media(max-width:560px){.sender-grid{grid-template-columns:1fr}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .chip{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;cursor:pointer}
 .chip:hover{color:var(--text);border-color:#3a4048}
@@ -177,7 +182,7 @@ html.large .topbar nav a{font-size:15px}
 <div class="wordmark">ScamShield <span>v1.0.4</span></div>
 <nav>
 <a href="#try">Try it</a>
-<a href="#how">How it works</a>
+<a href="#how">Score</a>
 <a href="#features">Features</a>
 <a href="#results">Results</a>
 <a href="#family">For family</a>
@@ -207,7 +212,7 @@ Built by Prateek Rai for family members who get these messages every day.</p>
 </div>
 <figure class="hero-shot">
 <a href="images/scamshield-app.png"><img src="images/scamshield-result.png" alt="Zoomed ScamShield result: 100 out of 100, high risk, safe next step and red flags listed in plain English"></a>
-<figcaption>The result, zoomed in: score, safe next step, red flags. Tap for the full app screenshot. The message never left the device.</figcaption>
+<figcaption>Result zoomed in — tap for the full app. The message never left the device.</figcaption>
 </figure>
 </div></div>
 
@@ -215,11 +220,19 @@ Built by Prateek Rai for family members who get these messages every day.</p>
 <section id="try"><div class="wrap">
 <h2>Try it here</h2>
 <p class="sub">A simplified demo that runs in this page — nothing you type is sent anywhere.
-The installed app checks far more patterns, sender context and screenshots.</p>
+The installed app checks far more patterns and screenshots.</p>
 <div class="demo">
 <div class="demo-panel">
 <label for="demo-text">Suspicious message</label>
 <textarea id="demo-text" maxlength="2000" placeholder="Paste a suspicious SMS, email or chat message here…"></textarea>
+<div class="sender-grid">
+<div class="full"><label for="demo-sender">Sender name, number or email (optional)</label>
+<input type="text" id="demo-sender" maxlength="120" placeholder="e.g. +91 98XXX, support@bank.example" autocomplete="off"></div>
+<div><label for="demo-expected">Were you expecting this?</label>
+<select id="demo-expected"><option value="no" selected>No — not expecting it</option><option value="yes">Yes — I was expecting it</option></select></div>
+<div><label for="demo-known">Sender you know?</label>
+<select id="demo-known"><option value="no" selected>No, unknown sender</option><option value="yes">Yes, known sender</option></select></div>
+</div>
 <div class="chips" role="group" aria-label="Example messages">
 <button type="button" class="chip" data-example="0">Fake PayPal</button>
 <button type="button" class="chip" data-example="1">KYC freeze</button>
@@ -253,14 +266,8 @@ The installed app checks far more patterns, sender context and screenshots.</p>
 </div></section>
 
 <section id="how"><div class="wrap">
-<h2>How it works</h2>
-<p class="sub">Thirty seconds between a suspicious message and a safe decision.</p>
-<div class="grid">
-<div class="card"><span class="step-num">1</span><h3>Paste, don't click</h3><p>Copy the SMS, email, chat message, link or job offer — or drop in a screenshot. Add who sent it if you know. Never open the link first.</p></div>
-<div class="card"><span class="step-num">2</span><h3>Read the score</h3><p>One clear score, with every red flag explained in plain English. No jargon, no scare tactics.</p></div>
-<div class="card"><span class="step-num">3</span><h3>Take the safe step</h3><p>Follow the safe next step, copy a warning for family, or prepare a redacted report for the official channel.</p></div>
-</div>
-<div style="height:26px"></div>
+<h2>How to read the score</h2>
+<p class="sub">Paste, don't click — then use the score and safe next step.</p>
 <div class="scale" role="img" aria-label="Score scale: 0 to 17 no strong signals, 18 to 39 warning signs, 40 to 64 risky, 65 to 100 high risk">
 <div class="s1"><b>0–17</b><span>No strong signals found</span></div>
 <div class="s2"><b>18–39</b><span>Some warning signs</span></div>
@@ -272,14 +279,13 @@ The installed app checks far more patterns, sender context and screenshots.</p>
 
 <section id="family"><div class="wrap">
 <h2>For parents and family</h2>
-<p class="sub">Most scam messages are aimed at people who did not grow up with them.
-ScamShield is made so a parent or grandparent can check a message without asking anyone — and without feeling foolish for asking.</p>
+<p class="sub">Made so a parent or grandparent can check a message without feeling foolish for asking.</p>
 <div class="grid">
 <div class="card"><h3>Simple words</h3><p>Family mode uses a plain headline and big steps: stop, do not click, call a trusted person. No technical language.</p></div>
 <div class="card"><h3>One habit to teach</h3><p>“Before you click, paste it in ScamShield.” That single habit stops most SMS, WhatsApp and email scams.</p></div>
 <div class="card"><h3>Set it up for them</h3><p>Install it on their phone or computer, turn on Family mode, and do one practice check together with a real scam example.</p></div>
 </div>
-<div class="family-callout"><strong>Share it with family:</strong> send them this page and tell them the one rule — never share an OTP, PIN or CVV with anyone, even if the message says it is the bank.
+<div class="family-callout"><strong>Share it with family:</strong> never share an OTP, PIN or CVV with anyone, even if the message says it is the bank.
 <div class="share-row">
 <a href="https://wa.me/?text=I%20use%20ScamShield%20to%20check%20suspicious%20messages%20before%20clicking.%20It%20is%20free%20and%20works%20offline%3A%20https%3A%2F%2Fpratieeek.github.io%2Fscamshield-app%2F" rel="noopener">Share on WhatsApp</a>
 <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fpratieeek.github.io%2Fscamshield-app%2F" rel="noopener">Share on LinkedIn</a>
@@ -296,21 +302,22 @@ ScamShield is made so a parent or grandparent can check a message without asking
 never from a link someone sent you. There is no iPhone or iPad app yet; beware look-alikes.</p>
 <p class="note" style="margin-bottom:14px"><strong>Not sure which one?</strong> The card marked “Recommended for this device” is the right download for the device you are reading this on. On a phone, that is the Android button; on a computer, Windows, Mac or Linux.</p>
 <div class="dl-grid">
-<div class="dl-card" data-platform="windows"><p class="rec-tag">Recommended for this device</p><h3>Windows</h3><p class="req">Windows 10/11, 64-bit · installer (.exe)</p>
+<div class="dl-card" data-platform="windows"><p class="rec-tag">Recommended for this device</p><h3>Windows</h3><p class="req">Windows 10/11, 64-bit · 2.0 MB installer (.exe)</p>
 <a class="main" href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.4/scamshield-1.0.4-windows-x64-setup.exe">Download for Windows</a>
 <p class="alt">Ignore the .msi unless IT asks for it.</p></div>
-<div class="dl-card" data-platform="mac"><p class="rec-tag">Recommended for this device</p><h3>macOS</h3><p class="req">macOS 11+ · choose your chip (Apple menu → About This Mac)</p>
+<div class="dl-card" data-platform="mac"><p class="rec-tag">Recommended for this device</p><h3>macOS</h3><p class="req">macOS 11+ · 3.0 MB · choose your chip (Apple menu → About This Mac)</p>
 <a class="main" href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.4/scamshield-1.0.4-macos-arm64.dmg">Download — Apple Silicon</a>
 <p class="alt"><a href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.4/scamshield-1.0.4-macos-intel.dmg">Intel Mac build</a></p></div>
-<div class="dl-card" data-platform="android"><p class="rec-tag">Recommended for this device</p><h3>Android</h3><p class="req">Android 7+ · most phones use arm64</p>
+<div class="dl-card" data-platform="android"><p class="rec-tag">Recommended for this device</p><h3>Android</h3><p class="req">Android 7+ · 11.1 MB · most phones use arm64</p>
 <a class="main" href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.4/scamshield-1.0.4-android-arm64.apk">Download for Android</a>
 <p class="alt">Older 32-bit: <a href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.4/scamshield-1.0.4-android-armv7.apk">armv7</a> ·
 Chromebook/emulator: <a href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.4/scamshield-1.0.4-android-x86_64.apk">x86_64</a></p></div>
-<div class="dl-card" data-platform="linux"><p class="rec-tag">Recommended for this device</p><h3>Linux</h3><p class="req">AppImage (double-click) or .deb for Ubuntu/Debian</p>
+<div class="dl-card" data-platform="linux"><p class="rec-tag">Recommended for this device</p><h3>Linux</h3><p class="req">AppImage 77.8 MB (double-click) or .deb 3.1 MB for Ubuntu/Debian</p>
 <a class="main" href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.4/scamshield-1.0.4-linux.AppImage">Download AppImage</a>
 <p class="alt"><a href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.4/scamshield-1.0.4-linux.deb">.deb package</a> ·
 <a href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.4/scamshield-1.0.4.tar.gz">tar.gz + install script</a></p></div>
 </div>
+<p class="note" style="margin-top:14px"><strong>Light on old devices:</strong> most downloads are 2–11 MB (the Linux AppImage is larger because it bundles its runtime; the .deb is 3.1 MB). No background sync or account — checks run locally and were tested on an old laptop with 5.7 GB RAM.</p>
 <div class="warn-box"><p><strong>Unsigned builds — read this before installing.</strong>
 ScamShield is a free side project, so builds are not yet code-signed.
 Windows SmartScreen will warn (<em>More info → Run anyway</em>), macOS Gatekeeper
@@ -334,17 +341,8 @@ A mismatch means delete the file and do not install it.</p></div>
 <div class="card"><h3>Screenshot check</h3><p>Paste or drop a screenshot of a chat, email or SMS. On-device text reading keeps the image on your device.</p></div>
 <div class="card"><h3>Phone-number check</h3><p>Local shape analysis for premium-rate, satellite and fake-digit numbers. No lookup, no network.</p></div>
 <div class="card"><h3>Multilingual hints</h3><p>Scam phrasing in Hindi/Hinglish, Spanish, French, German, Portuguese and Indonesian. The app interface is in English.</p></div>
-<div class="card"><h3>Family mode</h3><p>Simpler headline, big steps and a copyable “ask a trusted person” message for parents and grandparents.</p></div>
-<div class="card"><h3>Private by design</h3><p>Checking works offline with no account. Recent checks are off by default; if enabled, only a redacted snippet stays on your device.</p></div>
-</div>
-</div></section>
 
-<section><div class="wrap">
-<h2>See it</h2>
-<p class="sub">A calm, flat app. No ads, no account wall, light on old laptops.</p>
-<div class="shots">
-<figure><img src="images/scamshield-empty.png" alt="ScamShield start screen with an empty message box" loading="lazy"><figcaption>Start: paste a message</figcaption></figure>
-<figure><img src="images/scamshield-demo.gif" alt="ScamShield demo: paste a message, get a risk score with red flags" loading="lazy"><figcaption>Demo: score and red flags in seconds</figcaption></figure>
+
 </div>
 </div></section>
 
@@ -368,7 +366,8 @@ A mismatch means delete the file and do not install it.</p></div>
 <div class="card"><h3>Feedback and ideas</h3><p>Tell me what confused you, what is missing, or which scam it should catch. You can also use Contact dev / Feedback inside the app.</p><p style="margin-top:10px"><a href="mailto:prateekrai607+scamshield@gmail.com?subject=ScamShield%20feedback">Email feedback</a></p></div>
 <div class="card"><h3>Help installing</h3><p>Install warnings, checksum steps and troubleshooting for every platform are in the user guide.</p><p style="margin-top:10px"><a href="https://github.com/pratieeek/scamshield-app/blob/main/USER-GUIDE.md">Open the user guide</a></p></div>
 </div>
-<p class="note" style="margin-top:14px">Never email a real OTP, PIN, password or card number to anyone — including me. If you already clicked or paid, contact your bank immediately through its official app or the number on your card.</p>
+<p class="note" style="margin-top:14px"><strong>What to expect:</strong> this is a one-person side project. I read every report and usually reply within 3–5 days if you leave an email address; a fix may take longer and is not guaranteed. If money is at risk right now, contact your bank first — do not wait for me. If the email buttons do nothing (no mail app set up), copy the address: <code>prateekrai607+scamshield@gmail.com</code><button type="button" class="copy-btn" data-copy="prateekrai607+scamshield@gmail.com">Copy</button></p>
+<p class="note" style="margin-top:10px">Never email a real OTP, PIN, password or card number to anyone — including me. If you already clicked or paid, contact your bank immediately through its official app or the number on your card.</p>
 </div></section>
 
 <section id="faq"><div class="wrap">
@@ -378,7 +377,7 @@ A mismatch means delete the file and do not install it.</p></div>
 <details><summary>Can it guarantee a message is safe?</summary><p>No tool can. New or subtle scams may score low. Always verify through the official app or website you type yourself — never through a link in the message.</p></details>
 <details><summary>Why does my computer warn me during install?</summary><p>The builds are unsigned, so Windows, macOS and Android show a warning. Download only from this page and verify the checksum as described above. Signed store builds are planned.</p></details>
 <details><summary>Is it free?</summary><p>Yes. Free to install and use, no account, no ads.</p></details>
-<details><summary>How do I report a wrong result?</summary><p>Use <strong>Contact dev / Feedback</strong> inside the app. Never paste a real OTP, PIN or card number into a report.</p></details>
+
 </div></section>
 </main>
 
@@ -418,7 +417,10 @@ var rules=[
 [/new number|phone (broke|is broken|got damaged)|changed my number/i,18,"New-number story","Scammers pretend to be family on a new number so you cannot verify who they are. Call the old number first."],
 [/gift cards?|send me the codes|scratch card/i,14,"Gift-card payment","No real boss or company asks to be paid in gift cards or codes."]
 ];
-var text=document.getElementById("demo-text"),check=document.getElementById("demo-check"),
+var senders=["support@paypa1-secure.example","+91 90000 00000","Parcel Alerts","HR Team","Your bank alerts","boss.personal@gmail.com","+91 90000 00001"];
+var text=document.getElementById("demo-text"),sender=document.getElementById("demo-sender"),
+expected=document.getElementById("demo-expected"),known=document.getElementById("demo-known"),
+check=document.getElementById("demo-check"),
 count=document.getElementById("demo-count"),empty=document.getElementById("demo-empty"),
 result=document.getElementById("demo-result"),scoreEl=document.getElementById("demo-score"),
 bandEl=document.getElementById("demo-band"),bar=document.getElementById("demo-bar"),
@@ -429,11 +431,15 @@ text.addEventListener("input",refresh);
 document.querySelectorAll("[data-example]").forEach(function(b){
  b.addEventListener("click",function(){
   document.querySelectorAll("[data-example]").forEach(function(x){x.setAttribute("aria-pressed","false");});
-  b.setAttribute("aria-pressed","true");text.value=examples[+b.dataset.example];refresh();run();
+  b.setAttribute("aria-pressed","true");text.value=examples[+b.dataset.example];
+  sender.value=senders[+b.dataset.example];
+  var normal=+b.dataset.example===4;
+  expected.value=normal?"yes":"no";known.value=normal?"yes":"no";
+  refresh();run();
  });
 });
 document.getElementById("demo-clear").addEventListener("click",function(){
- text.value="";refresh();result.hidden=true;empty.hidden=false;
+ text.value="";sender.value="";expected.value="no";known.value="no";refresh();result.hidden=true;empty.hidden=false;
  document.querySelectorAll("[data-example]").forEach(function(x){x.setAttribute("aria-pressed","false");});
  text.focus();
 });
@@ -448,6 +454,20 @@ function run(){
  var score=0,found=[];
  rules.forEach(function(r){if(r[0].test(value)){score+=r[1];found.push(r);}});
  if(/never share your otp/i.test(value)){score=Math.max(0,score-22);found=found.filter(function(r){return r[2]!=="Asks for a code";});}
+ var senderValue=sender.value.trim().toLowerCase();
+ if(/(paypal|bank|amazon|microsoft|apple|netflix|boss|ceo|manager)/.test(senderValue)&&/@(gmail|yahoo|hotmail|outlook)\.com$/.test(senderValue)){
+  score+=18;found.push([null,18,"Sender uses a free email address","A real company or boss would not normally write from a personal free-mail address about money or accounts."]);
+ }else if(/paypa1|paypai|g00gle|micros0ft|amaz0n|secure-login|verify-/.test(senderValue)){
+  score+=18;found.push([null,18,"Sender address imitates a real brand","The sender name or domain has small changes from the real company."]);
+ }
+ if(found.length&&expected.value==="no"&&known.value==="no"){
+  score+=14;found.push([null,14,"Unknown and unexpected","You do not know the sender and were not expecting this — that combination deserves extra caution."]);
+ }else if(found.length&&(expected.value==="no"||known.value==="no")){
+  score+=7;found.push([null,7,"Sender context adds caution","Either the sender is unknown or the message was unexpected. Verify through a channel you already trust."]);
+ }else if(known.value==="yes"&&expected.value==="yes"&&score>0){
+  score=Math.max(18,score-8);
+  found.push([null,0,"Known and expected sender","That lowers the score a little, but it never erases real red flags — accounts can be taken over."]);
+ }
  score=Math.min(100,score);
  var b=band(score);
  empty.hidden=true;result.hidden=false;
@@ -468,6 +488,7 @@ function run(){
  lastSummary="ScamShield demo: "+score+"/100 ("+b[0]+"). Safe next step: "+b[2];
 }
 check.addEventListener("click",run);
+[sender,expected,known].forEach(function(el){el.addEventListener("change",function(){if(text.value.trim())run();});});
 text.addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&e.key==="Enter")run();});
 document.getElementById("demo-copy").addEventListener("click",function(){
  var done=document.getElementById("demo-copied");
