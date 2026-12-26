@@ -97,3 +97,28 @@ the official app/website you type yourself. Never share OTP/PIN/CVV.
 Use **Contact dev / Feedback** inside the app, or open an issue in
 this repository. Please never paste a real OTP, PIN, CVV, card number
 or password into a report.
+
+## System requirements
+
+- Linux desktop (GNOME/Zorin/Ubuntu family tested), 64-bit
+- Python 3 with GTK4/WebKit (already present on GNOME desktops)
+- Optional: `tesseract-ocr` for screenshot checking
+- No account, no internet needed to check messages
+
+## FAQ
+
+**Does it upload my messages?** No — checking is fully offline and
+on-device. See [PRIVACY.md](PRIVACY.md).
+
+**Can it guarantee safety?** No. It flags known scam patterns; always
+verify through the official app/website you type yourself.
+
+**Windows / macOS / Android?** Cross-platform builds are prepared in
+the private source repository and will be published here when signed
+builds are ready.
+
+## Support
+
+- In-app: **Contact dev / Feedback**
+- GitHub: open an issue in this repository
+- Never paste a real OTP, PIN, CVV, card number or password

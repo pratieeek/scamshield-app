@@ -5,46 +5,120 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ScamShield — Check any message before you click</title>
 <meta name="description" content="Paste a suspicious SMS, link, screenshot or job offer and get a scam risk score, plain-English red flags and the safe next step. Offline, on your device. By Prateek Rai.">
+<meta property="og:title" content="ScamShield — Check any message before you click">
+<meta property="og:description" content="Offline scam risk checker: score, red flags and safe next step in seconds. Nothing uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://pratieeek.github.io/scamshield-app/images/scamshield-app.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/icon-192.png">
 <style>
-  :root{color-scheme:dark;--bg:#0b0f14;--panel:#121922;--line:#223041;--text:#e8eef5;--muted:#9fb0c1;--green:#16a34a}
-  *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
-  main{max-width:880px;margin:0 auto;padding:48px 20px 64px;text-align:center}
-  img.logo{width:96px;height:96px;border-radius:22px}
-  h1{font-size:44px;margin:16px 0 4px;letter-spacing:-.02em}
-  .tag{font-size:20px;color:var(--muted);margin:0 0 20px}
-  .cta{display:inline-block;background:var(--green);color:#fff;font-weight:650;padding:14px 26px;border-radius:12px;text-decoration:none;margin:6px}
-  .cta.secondary{background:var(--panel);color:var(--text);border:1px solid var(--line)}
-  img.demo{width:100%;border:1px solid var(--line);border-radius:16px;margin:32px 0}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;text-align:left;margin:24px 0}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
-  .card h2{font-size:16px;margin:0 0 6px}.card p{color:var(--muted);margin:0;font-size:14px}
-  code{background:#0a0e13;border:1px solid var(--line);border-radius:8px;padding:2px 7px}
-  footer{color:var(--muted);font-size:14px;margin-top:40px}
-  a{color:#4ade80}
+:root{color-scheme:dark;--bg:#0b0f14;--panel:#121922;--panel2:#0e141d;--line:#223041;--text:#e8eef5;--muted:#9fb0c1;--green:#16a34a;--green2:#4ade80}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--green2)}:focus-visible{outline:2px solid var(--green2);outline-offset:3px}
+nav{position:sticky;top:0;background:rgba(11,15,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+nav .in{max-width:960px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:18px}
+nav img{width:32px;height:32px;border-radius:8px}nav b{margin-right:auto}nav a{color:var(--muted);text-decoration:none;font-size:14px}nav a:hover{color:var(--text)}
+main{max-width:960px;margin:auto;padding:56px 20px 72px}
+.hero{text-align:center}img.logo{width:96px;height:96px;border-radius:22px}
+h1{font-size:48px;margin:16px 0 4px;letter-spacing:-.02em}.tag{font-size:21px;color:var(--muted);margin:0 0 18px}
+.lead{max-width:680px;margin:0 auto 24px;color:var(--muted)}
+.cta{display:inline-block;background:var(--green);color:#fff;font-weight:650;padding:14px 26px;border-radius:12px;text-decoration:none;margin:6px}
+.cta.secondary{background:var(--panel);color:var(--text);border:1px solid var(--line)}
+.pills{margin:18px 0 0;color:var(--muted);font-size:14px}.pills span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin:3px;display:inline-block;background:var(--panel2)}
+img.demo{width:100%;border:1px solid var(--line);border-radius:16px;margin:36px 0 8px}
+section{margin-top:56px}h2.sec{font-size:28px;letter-spacing:-.01em;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 20px;max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{font-size:16px;margin:0 0 6px}.card p{color:var(--muted);margin:0;font-size:14px}
+.step{font-size:28px;font-weight:700;color:var(--green2)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.shots figure{margin:0}.shots img{width:100%;border:1px solid var(--line);border-radius:14px}
+figcaption{color:var(--muted);font-size:14px;text-align:center;margin-top:8px}
+pre{background:#0a0e13;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font-size:14px}
+code{background:#0a0e13;border:1px solid var(--line);border-radius:8px;padding:2px 7px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}details p{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;text-align:center}
+.stats b{font-size:30px;display:block}.stats span{color:var(--muted);font-size:14px}
+footer{color:var(--muted);font-size:14px;margin-top:64px;border-top:1px solid var(--line);padding-top:24px;text-align:center}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<nav><div class="in"><img src="images/icon-192.png" alt=""><b>ScamShield</b>
+<a href="#how">How it works</a><a href="#features">Features</a><a href="#install">Install</a><a href="#faq">FAQ</a>
+<a href="https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.0">Download</a></div></nav>
 <main>
-  <img class="logo" src="images/icon-192.png" alt="ScamShield logo">
-  <h1>ScamShield</h1>
-  <p class="tag">Check any message before you click.</p>
-  <p>Paste a suspicious SMS, link, screenshot or job offer and get a
-  <strong>scam risk score (0–100)</strong>, the red flags in plain English,
-  and the safe next step — entirely on your device. Offline. No account.</p>
-  <p>
-    <a class="cta" href="https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.0">⬇ Download v1.0.0</a>
-    <a class="cta secondary" href="https://github.com/pratieeek/scamshield-app/blob/main/USER-GUIDE.md">User Guide</a>
-  </p>
-  <img class="demo" src="images/scamshield-demo.gif" alt="ScamShield demo: paste a message, get a risk score with red flags">
-  <div class="grid">
-    <div class="card"><h2>Private by design</h2><p>The checker runs on your device and sends nothing. Recent checks stay in on-device storage.</p></div>
-    <div class="card"><h2>Family mode</h2><p>Simpler headline, big steps and larger text — made for parents and grandparents.</p></div>
-    <div class="card"><h2>Honest results</h2><p>Held-out test: 80% recall, 0 false alarms. A score is a warning, not a guarantee.</p></div>
-  </div>
-  <p>Linux install: download, extract, run <code>./install.sh</code> — no sudo needed.</p>
-  <footer>Built by Prateek Rai · <a href="https://github.com/pratieeek/scamshield-app">Download repository</a> ·
-  Never share OTP, PIN or CVV with anyone.</footer>
+<div class="hero">
+<img class="logo" src="images/icon-192.png" alt="ScamShield logo">
+<h1>ScamShield</h1>
+<p class="tag">Check any message before you click.</p>
+<p class="lead">Paste a suspicious SMS, link, screenshot or job offer and get a
+<strong>scam risk score (0–100)</strong>, the red flags explained in plain English,
+and the safe next step — in seconds, entirely on your device.</p>
+<p><a class="cta" href="https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.0">⬇ Download v1.0.0</a>
+<a class="cta secondary" href="https://github.com/pratieeek/scamshield-app/blob/main/USER-GUIDE.md">Read the user guide</a></p>
+<p class="pills"><span>Offline</span><span>No account</span><span>Nothing uploaded</span><span>Free</span><span>Light on old laptops</span></p>
+<img class="demo" src="images/scamshield-demo.gif" alt="ScamShield demo: paste a message, get a risk score with red flags">
+</div>
+
+<section id="how"><h2 class="sec">How it works</h2>
+<p class="sub">Thirty seconds between a suspicious message and a safe decision.</p>
+<div class="grid">
+<div class="card"><div class="step">1</div><h3>Paste, don't click</h3><p>Copy the SMS, email, chat message, link or job offer — or drop in a screenshot. Never open the link first.</p></div>
+<div class="card"><div class="step">2</div><h3>Read the score</h3><p>0–24 safe, 25–49 caution, 50–100 high risk — with every red flag explained in plain English, no jargon.</p></div>
+<div class="card"><div class="step">3</div><h3>Take the safe step</h3><p>Follow the safe next step, copy a warning for family, or prepare a redacted report for the official channel.</p></div>
+</div></section>
+
+<section id="features"><h2 class="sec">Built for real scams</h2>
+<p class="sub">Scammers reuse the same tricks worldwide. ScamShield spots the patterns before you click.</p>
+<div class="grid">
+<div class="card"><h3>Fake-brand links</h3><p>Look-alike domains like <code>paypa1</code> or <code>evilpaypal.com</code>, shorteners, IP links, punycode and @-hidden destinations.</p></div>
+<div class="card"><h3>OTP, KYC &amp; fee traps</h3><p>Urgency, account-freeze threats, upfront fees, QR “receive money” traps, task scams and job-offer deposits.</p></div>
+<div class="card"><h3>Screenshot check</h3><p>Paste or drop a screenshot; on-device OCR reads it locally. The image never leaves your device.</p></div>
+<div class="card"><h3>Phone-number check</h3><p>Local shape analysis for premium-rate, satellite and fake-digit numbers. No lookup, no network.</p></div>
+<div class="card"><h3>Multilingual hints</h3><p>Scam phrasing in Hindi/Hinglish, Spanish, French, German, Portuguese and Indonesian.</p></div>
+<div class="card"><h3>Family mode</h3><p>Simpler headline, big steps, larger text and a copyable “ask a trusted person” message for parents and grandparents.</p></div>
+</div></section>
+
+<section><h2 class="sec">See it</h2><p class="sub">A calm, flat app — no clutter, no ads, no account wall.</p>
+<div class="shots">
+<figure><img src="images/scamshield-empty.png" alt="ScamShield empty state"><figcaption>Start: paste a message</figcaption></figure>
+<figure><img src="images/scamshield-app.png" alt="ScamShield high-risk result"><figcaption>Result: score, red flags, safe next step</figcaption></figure>
+</div></section>
+
+<section><h2 class="sec">Honest results</h2>
+<p class="sub">Measured, not marketed. A score is a warning signal, not a guarantee.</p>
+<div class="stats">
+<div class="card"><b>140/140</b><span>automated tests passing</span></div>
+<div class="card"><b>80%</b><span>recall on held-out scams</span></div>
+<div class="card"><b>0</b><span>false alarms on held-out legit messages</span></div>
+<div class="card"><b>0</b><span>uploads while checking</span></div>
+</div></section>
+
+<section id="install"><h2 class="sec">Install (Linux)</h2>
+<p class="sub">Native desktop app with its own window and app-grid entry. User install, no sudo, light on old hardware.</p>
+<pre>tar -xzf scamshield-1.0.0.tar.gz
+cd scamshield-1.0.0
+./install.sh
+scamshield</pre>
+<p>Optional screenshot OCR: <code>sudo apt install tesseract-ocr</code> ·
+Uninstall any time: <code>./install.sh --uninstall</code></p>
+</section>
+
+<section id="faq"><h2 class="sec">FAQ</h2>
+<details><summary>Does ScamShield upload my messages?</summary><p>No. Checking runs entirely on your device and works offline. Recent checks stay in on-device storage and can be cleared in one click. See the <a href="https://github.com/pratieeek/scamshield-app/blob/main/PRIVACY.md">privacy page</a>.</p></details>
+<details><summary>Can it guarantee a message is safe?</summary><p>No tool can. ScamShield flags known scam patterns; new or subtle scams may score low. Always verify through the official app or website you type yourself — never through a link in the message.</p></details>
+<details><summary>What should I never share?</summary><p>OTP, PIN, CVV, passwords and card numbers — with anyone, ever. No bank or company needs them to “verify” you.</p></details>
+<details><summary>Is it free?</summary><p>Yes — free to install and use, no account, no ads.</p></details>
+<details><summary>How do I report a wrong result?</summary><p>Use <strong>Contact dev / Feedback</strong> inside the app, or open an issue in the download repository. Never paste a real OTP, PIN or card number into a report.</p></details>
+</section>
+
+<footer>Built by <strong>Prateek Rai</strong> ·
+<a href="https://github.com/pratieeek/scamshield-app">Download repository</a> ·
+<a href="https://github.com/pratieeek/scamshield-app/blob/main/USER-GUIDE.md">User guide</a> ·
+<a href="https://github.com/pratieeek/scamshield-app/blob/main/PRIVACY.md">Privacy</a><br>
+Never share OTP, PIN or CVV with anyone.</footer>
 </main>
 </body>
 </html>
