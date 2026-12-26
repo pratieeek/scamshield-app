@@ -1,5 +1,24 @@
 # Changelog
 
+## v1.0.2 — brutal-rating update (2026-12-26)
+- Subtle-scam detection: CEO/confidential vendor-payment fraud,
+  pig-butchering (private trading group / mentor % returns),
+  romance parcel/customs fees, and short "scan to receive refund" QR
+  traps — previously scored 0, now Risky or higher. Legitimate
+  near-misses (normal vendor payment, trading club, QR menu/pay at
+  counter) stay low. Tuning set 120 cases, 0 false alarms; held-out
+  still honestly 80% recall / 0 false alarms.
+- Sender context: optional sender + expected/known-sender questions;
+  unknown/unexpected/new-number and free-mail authority senders raise
+  the score; known+expected can only lower it slightly.
+- Screenshot OCR cross-platform: system Tesseract via the desktop
+  shell (Windows/macOS/Linux), browser TextDetector where available,
+  plain fallback instructions otherwise. Image never leaves device.
+- User-initiated update check against GitHub releases (no silent
+  auto-update, nothing sent about the user/messages).
+- README consistency: 175/175 tests, 120 tuning cases, private-source
+  wording corrected.
+
 ## v1.0.1 — final consumer audit (2026-12-26)
 - New detection patterns for widely reported scripts: APK sideloading,
   secrecy/stay-on-the-call pressure, unpaid toll texts, crypto
@@ -16,9 +35,72 @@
 - Direct per-platform downloads, clear platform limits, checksum + update guidance, troubleshooting guide, concrete privacy retention/rights and terms.
 
 ## v1.0.0 — 2026-12-26
-First public release.
-- Offline scam checker: risk score, plain-English red flags, safe next step
-- URL, screenshot (OCR) and phone-number checks
-- Multilingual scam-phrasing hints, family mode, warn-others tools
-- Accessible UI, feedback/contact-dev, consent-only report sharing design
-- 140/140 tests; held-out evaluation 80% recall, 0 false alarms
+First public release. Professional README, user guide, screenshots and demo GIF. Includes server hardening (owner-only access): Admin token hash-only with
+weak-token refusal, TOTP second factor (single-use codes), admin IP
+allowlist (CIDR), brute-force lockout, AES-256-GCM encryption at
+rest with rotation + migration tool, tamper-evident hash-chained
+audit log, storage quotas, Host allowlist, stronger headers,
+production fail-closed startup, systemd/Caddy deployment examples.
+See `docs/11-server-hardening.md`. 140/140 tests, held-out 80% recall / 0 false alarms.
+
+## v0.6.1 — 2026-12-26
+Audit-fix release, UI design unchanged, nothing pushed/deployed.
+Brand-impostor + multi-dot URL detection, redaction, consent
+invalidation, server/installer/SW/CI hardening, regression tests
+(`tests/audit.test.js`). 124/124 tests.
+
+## v0.6.0 — 2026-12-26
+Online-ready, UI design unchanged, nothing deployed or sent.
+- Contact dev / Feedback panel (offline: pre-filled email app;
+  online: API). Optional reply email, never training data.
+- Consented training reports: label, redacted preview, consent tick,
+  explicit Send. No identity fields; double redaction.
+- Zero-dependency backend API: strict validation, honeypot, hashed-IP
+  rate limits, CORS allowlist, admin moderation queue, JSONL storage.
+- Human-in-the-loop training export (approved + consented only,
+  unsure held back, deterministic held-out split). No auto-training.
+- `tools/configure-online.js` switches API + CSP at deploy time.
+- 111/111 tests. See `docs/10-online-feedback-training.md`.
+
+## v0.5.0 — 2026-12-26
+UI design unchanged; v0.5 modules wired into the app window.
+- Phone-number check, family mode, on-device community reports.
+- Browser extension (MV3, offline) + WhatsApp/Telegram prep.
+- Held-out set (60 cases): recall 30% → 80%, 0 false alarms after
+  general-pattern fixes tuned on new cases (never on held-out).
+- Tuning set now 94 cases, 0 false alarms. 98/98 tests.
+- No AI explanation feature.
+
+## v0.4.0 — 2026-12-26
+UI design unchanged. Everything around it got more professional:
+- **Dataset-tuned engine:** 80-case labelled evaluation set
+  (`data/dataset.json`, `npm run evaluate`). Fixed 9 false alarms on
+  legitimate messages (bank OTP warnings, prize ceremony, bitcoin
+  news, normal job ads…). Zero false alarms on the tuning set;
+  QR-receive and other definitive scam steps now score as risky.
+- **Onboarding:** first-run welcome note, dismissible, reopenable
+  from "How it works".
+- **Report a scam:** copies a ready-to-paste report for the official
+  channel, with codes/numbers redacted. Nothing is sent by the app.
+- **Privacy page:** in-app (`privacy.html`) and `PRIVACY.md`.
+- **Accessibility:** screen-reader announcements, progressbar meter,
+  reduced-motion, forced-colours, AA contrast, larger touch targets.
+- **Installable PWA:** manifest + offline service worker (https),
+  PNG icons — installs on Android today once hosted.
+- **Rule-update structure:** versioned bundle format + strict
+  validator (`src/rules-update.js`), no silent downloads.
+- **Cross-platform prep:** Tauri shell config for Windows/macOS,
+  macOS sandbox entitlements, Android config, CI workflow.
+  Builds/signing/stores still need Prateek's accounts and keys.
+
+## v0.3.0 — 2026-12-26
+- More scam patterns, multilingual hints, screenshot OCR (local
+  Tesseract), recent-checks history, share warning, versioned rules.
+
+## v0.2.0 — 2026-12-26
+- Professional flat redesign; native GTK4 desktop app with icon,
+  app-grid entry and offline operation.
+
+## v0.1.0 — 2026-12-26
+- First version: offline rule engine + URL analysis, risk score,
+  plain-English red flags, safe next step.

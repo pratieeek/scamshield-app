@@ -10,7 +10,7 @@ Paste a suspicious SMS, link, screenshot or job offer and get a
 **scam risk score (0–100)**, the red flags explained in plain English,
 and the safe next step — entirely on your device.
 
-[![Release](https://img.shields.io/badge/release-v1.0.1-16a34a)](https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.1)
+[![Release](https://img.shields.io/badge/release-v1.0.2-16a34a)](https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.2)
 [![Offline](https://img.shields.io/badge/offline-nothing%20uploaded-111827)](PRIVACY.md)
 [![Held-out](https://img.shields.io/badge/held--out-80%25%20recall%20%C2%B7%200%20false%20alarms-blue)](#honest-results)
 
@@ -18,7 +18,7 @@ Built by **Prateek Rai** · International · Free to install and use
 
 <img src="images/scamshield-demo.gif" width="820" alt="ScamShield demo: paste a message, get a risk score with red flags">
 
-**[⬇ Download ScamShield v1.0.1](https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.1)**
+**[⬇ Download ScamShield v1.0.2](https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.2)**
 · **[User Guide](USER-GUIDE.md)** · **[Privacy](PRIVACY.md)** · **[Terms](TERMS.md)**
 
 </div>
@@ -43,7 +43,9 @@ old hardware. No account, no uploads.
   email, chat messages, links and job offers
 - **URL analysis** — fake-brand and digit look-alike domains, risky
   TLDs, IP links, punycode, shorteners, `@`-hidden destinations
-- **Screenshot check** — local OCR (Tesseract), fully offline
+- **Screenshot check** — on-device OCR (system Tesseract / browser text detection), never uploaded
+- **Sender context** — optional sender + expected/known questions raise quiet scams
+- **Update check** — user-initiated button asks GitHub for latest version
 - **Phone-number check** — local shape analysis, no lookup
 - **Multilingual hints** — Hindi/Hinglish, Spanish, French, German,
   Portuguese, Indonesian scam phrasing
@@ -60,13 +62,13 @@ old hardware. No account, no uploads.
 
 | Platform | File | Notes |
 |---|---|---|
-| Windows 10/11 (64-bit) | `scamshield-1.0.1-windows-x64-setup.exe` | **Unsigned** — see warning below |
-| macOS 11+ (Apple Silicon) | `scamshield-1.0.1-macos-arm64.dmg` | **Unsigned / not notarised** — see warning below |
-| Android 7+ | `scamshield-1.0.1-android.apk` | Debug-signed, not a Play Store build |
-| Linux | `scamshield-1.0.1.tar.gz` / `.zip` | Native GTK app, install script below |
+| Windows 10/11 (64-bit) | `scamshield-1.0.2-windows-x64-setup.exe` | **Unsigned** — see warning below |
+| macOS 11+ (Apple Silicon) | `scamshield-1.0.2-macos-arm64.dmg` | **Unsigned / not notarised** — see warning below |
+| Android 7+ | `scamshield-1.0.2-android.apk` | Debug-signed, not a Play Store build |
+| Linux | `scamshield-1.0.2.tar.gz` / `.zip` | Native GTK app, install script below |
 
 All files are on the
-[v1.0.1 release](https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.1).
+[v1.0.2 release](https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.2).
 
 > ⚠️ **Unsigned builds — read before installing.** The Windows and
 > macOS builds are not code-signed yet (signing certificates and
@@ -81,12 +83,12 @@ All files are on the
 
 ## Install (Linux desktop app)
 
-1. Download `scamshield-1.0.1.tar.gz` (or `.zip`) from the
-   [latest release](https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.1).
+1. Download `scamshield-1.0.2.tar.gz` (or `.zip`) from the
+   [latest release](https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.2).
 2. Extract it, then:
 
 ```bash
-cd scamshield-1.0.1
+cd scamshield-1.0.2
 ./install.sh     # user install: app grid + `scamshield` command, no sudo
 scamshield       # launch
 ./install.sh --uninstall
@@ -98,7 +100,7 @@ Screenshot OCR (optional): `sudo apt install tesseract-ocr`
 
 ## Honest results
 
-- **147/147 tests** in the private source repository
+- **175/175 tests** in the private source repository
 - **Held-out evaluation** (60 fresh cases, never tuned on):
   **80% recall, 0 false alarms**. Six subtle single-signal scams
   still score low — documented, not hidden
@@ -138,7 +140,7 @@ on-device. See [PRIVACY.md](PRIVACY.md).
 verify through the official app/website you type yourself.
 
 **Windows / macOS / Android?** Unsigned builds are on the
-[v1.0.1 release](https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.1)
+[v1.0.2 release](https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.2)
 — see the unsigned-build warning in [Download](#download). Signed /
 store builds come later.
 

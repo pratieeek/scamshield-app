@@ -1,6 +1,6 @@
 # ScamShield User Guide
 
-By **Prateek Rai** · v1.0.1
+By **Prateek Rai** · v1.0.2
 
 ## 1. Check a message (30 seconds)
 1. Copy the suspicious SMS, email, WhatsApp/Telegram message, link or job offer. **Do not click the link.**
@@ -13,19 +13,19 @@ By **Prateek Rai** · v1.0.1
    - **65–100 High risk** — do not click, reply, pay, or share codes.
 5. Follow the **Safe next step** shown in the result.
 
-![ScamShield v1.0.1 result](images/scamshield-app.png)
+![ScamShield v1.0.2 result](images/scamshield-app.png)
 
 ## 2. Which download do I choose?
-Download **only** from https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.1
-- **Windows 10/11 (64-bit):** `scamshield-1.0.1-windows-x64-setup.exe` — choose this one. (The `.msi` is only for IT-managed installs.)
-- **Mac with Apple Silicon (M1/M2/M3/M4):** `scamshield-1.0.1-macos-arm64.dmg`. Intel Macs are **not** supported yet.
-- **Android (arm64, most phones from ~2017):** `scamshield-1.0.1-android.apk`.
-- **Linux (GNOME/GTK4):** `scamshield-1.0.1.tar.gz`, then `./install.sh` (no sudo).
+Download **only** from https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.2
+- **Windows 10/11 (64-bit):** `scamshield-1.0.2-windows-x64-setup.exe` — choose this one. (The `.msi` is only for IT-managed installs.)
+- **Mac with Apple Silicon (M1/M2/M3/M4):** `scamshield-1.0.2-macos-arm64.dmg`. Intel Macs are **not** supported yet.
+- **Android (arm64, most phones from ~2017):** `scamshield-1.0.2-android.apk`.
+- **Linux (GNOME/GTK4):** `scamshield-1.0.2.tar.gz`, then `./install.sh` (no sudo).
 - **iPhone/iPad:** no app yet. Do not install look-alike apps claiming to be ScamShield.
 
 ### Verify your download (checksum, 1 minute)
 1. Download `SHA256SUMS.txt` from the same release.
-2. Windows: `certutil -hashfile scamshield-1.0.1-windows-x64-setup.exe SHA256` · Mac/Linux: `shasum -a 256 <file>` / `sha256sum <file>` · Android: use a file-hash app, or skip only if you downloaded from the link above.
+2. Windows: `certutil -hashfile scamshield-1.0.2-windows-x64-setup.exe SHA256` · Mac/Linux: `shasum -a 256 <file>` / `sha256sum <file>` · Android: use a file-hash app, or skip only if you downloaded from the link above.
 3. The long code printed must match the line for your file in `SHA256SUMS.txt` exactly. If it differs, delete the file — do not install it.
 
 ### Install warnings (unsigned builds) — troubleshooting
@@ -35,11 +35,22 @@ Builds are not yet code-signed, so your device will warn. This is expected **onl
 - **Android:** allow “Install unknown apps” for your browser/files app, install, then turn the permission back off.
 - If a warning appears for a file someone sent you by chat/email, **do not install it** — that is exactly how scams spread.
 
+### Sender context (optional, recommended)
+Quiet scams often look normal as text. Fill in the sender and the two
+questions ("Were you expecting this?" / "Sender you know?"): an unknown,
+unexpected sender — or a "CEO" writing from a free Gmail address — raises
+the score, while an expected message from a known contact lowers it a
+little. It can never erase real red flags.
+
 ## 3. Check a screenshot
 Use **Check a screenshot**, then paste, drop, or choose an image.
-Screenshot OCR currently works in the **Linux desktop app** with Tesseract
-(`sudo apt install tesseract-ocr`); on Windows/Mac/Android, copy the message
-text and paste it instead. The image never leaves your device.
+Screenshot text is read **on your device**: desktop builds use the system
+Tesseract OCR if installed (`sudo apt install tesseract-ocr` on Linux;
+Tesseract installers exist for Windows/Mac), and browsers with built-in
+text detection (Chrome/Edge on many Android phones) use that. If neither
+is available, ScamShield says so and tells you how to copy text from the
+photo (long-press the text) and paste it instead. The image never leaves
+your device.
 Troubleshooting: use PNG/JPG under 8 MB; crop to the message text; if OCR
 misreads, paste the text manually.
 
@@ -68,12 +79,14 @@ guaranteed response time.
 Recent checks are **off by default**. If you turn them on, only a redacted
 snippet (no codes/numbers/emails) is kept on this device; turn the toggle
 off or press **Clear history** to erase. **Clear** also wipes the message,
-phone and feedback boxes. See [PRIVACY.md](https://github.com/pratieeek/scamshield-app/blob/main/PRIVACY.md).
+phone and feedback boxes. See [PRIVACY.md](PRIVACY.md).
 
 ## 9. Updates
-Scam patterns change. There is no silent auto-update: compare the version in
-the app's top bar with the latest release on the download page every few
-weeks and install the newer build from the official link only.
+Scam patterns change. There is no silent auto-update. Press
+**Check for updates** in the app footer: it asks GitHub for the latest
+release version (only when you press it; nothing about you or your
+messages is sent) and tells you if a newer build exists. Install updates
+from the official link only.
 
 ## 10. Uninstall
 Windows: Settings → Apps → ScamShield. Mac: drag ScamShield to Trash.
