@@ -26,7 +26,7 @@ ScamShield:
 |---|---|
 | Messages, links and job offers you paste | Analysed by the on-device rule engine; never sent anywhere |
 | Screenshots you check | Read by on-device OCR (system Tesseract / browser text detection); the image never leaves the device |
-| Update check | Only when you press "Check for updates": one request to GitHub's public API for the latest version number. No message, account or device data is sent; GitHub sees your IP address as with any web request |
+| Update check | At most once a week on launch, or when you press "Check for updates": one request to GitHub's public API for the latest version number. No message, account or device data is sent; GitHub sees your IP address as with any web request |
 | Phone numbers you check | Local shape analysis only; no lookup, no network |
 | Recent checks (off by default) | Only if you turn them on: a redacted snippet (no codes/numbers/emails) in local storage; turning off or Clear history erases them |
 | Family-mode and welcome-note preferences | Stored only on your device |

@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.0.3 — paraphrase + platform update (2026-12-26)
+
+- Paraphrase-resistant detection: job-equipment, guaranteed-returns,
+  messenger-support-code, closed-unless-verify, family-bill and
+  parcel-redelivery concept combos (previously scored 0).
+- Sender context defaults to unexpected + unknown (change if wrong);
+  normal chat is not warned on.
+- Automatic weekly update check (GitHub releases API only, no message
+  data) plus the manual button.
+- OCR: browser text detection preferred on Android/Chrome; desktop
+  shell finds Tesseract in usual Windows/Mac install locations;
+  fallback gives exact install commands.
+- Builds: Intel Mac (x86_64) and Linux AppImage/.deb added; Android
+  arm64 + armv7 + x86_64 APKs.
+- Feedback email now uses a plus-alias, not the bare personal address.
+- 189/189 tests; tuning set 130 cases, 0 false alarms; held-out
+  honestly unchanged at 80% recall / 0 false alarms (60 cases).
+
 ## v1.0.2 — brutal-rating update (2026-12-26)
 - Subtle-scam detection: CEO/confidential vendor-payment fraud,
   pig-butchering (private trading group / mentor % returns),

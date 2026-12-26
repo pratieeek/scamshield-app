@@ -1,6 +1,6 @@
 # ScamShield User Guide
 
-By **Prateek Rai** · v1.0.2
+By **Prateek Rai** · v1.0.3
 
 ## 1. Check a message (30 seconds)
 1. Copy the suspicious SMS, email, WhatsApp/Telegram message, link or job offer. **Do not click the link.**
@@ -13,19 +13,19 @@ By **Prateek Rai** · v1.0.2
    - **65–100 High risk** — do not click, reply, pay, or share codes.
 5. Follow the **Safe next step** shown in the result.
 
-![ScamShield v1.0.2 result](images/scamshield-app.png)
+![ScamShield v1.0.3 result](images/scamshield-app.png)
 
 ## 2. Which download do I choose?
-Download **only** from https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.2
-- **Windows 10/11 (64-bit):** `scamshield-1.0.2-windows-x64-setup.exe` — choose this one. (The `.msi` is only for IT-managed installs.)
-- **Mac with Apple Silicon (M1/M2/M3/M4):** `scamshield-1.0.2-macos-arm64.dmg`. Intel Macs are **not** supported yet.
-- **Android (arm64, most phones from ~2017):** `scamshield-1.0.2-android.apk`.
-- **Linux (GNOME/GTK4):** `scamshield-1.0.2.tar.gz`, then `./install.sh` (no sudo).
+Download **only** from https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.3
+- **Windows 10/11 (64-bit):** `scamshield-1.0.3-windows-x64-setup.exe` — choose this one. (The `.msi` is only for IT-managed installs.)
+- **Mac:** Apple Silicon `scamshield-1.0.3-macos-arm64.dmg` · Intel `scamshield-1.0.3-macos-intel.dmg` — choose your chip (Apple menu → About This Mac).
+- **Android:** `scamshield-1.0.3-android-arm64.apk` (most phones). Older 32-bit: `-android-armv7.apk`; emulator/Chromebook x86: `-android-x86_64.apk`.
+- **Linux:** `scamshield-1.0.3-linux.AppImage` (double-click, make executable if asked) or `.deb` for Ubuntu/Debian; tar.gz + `./install.sh` also available.
 - **iPhone/iPad:** no app yet. Do not install look-alike apps claiming to be ScamShield.
 
 ### Verify your download (checksum, 1 minute)
 1. Download `SHA256SUMS.txt` from the same release.
-2. Windows: `certutil -hashfile scamshield-1.0.2-windows-x64-setup.exe SHA256` · Mac/Linux: `shasum -a 256 <file>` / `sha256sum <file>` · Android: use a file-hash app, or skip only if you downloaded from the link above.
+2. Windows: `certutil -hashfile scamshield-1.0.3-windows-x64-setup.exe SHA256` · Mac/Linux: `shasum -a 256 <file>` / `sha256sum <file>` · Android: use a file-hash app, or skip only if you downloaded from the link above.
 3. The long code printed must match the line for your file in `SHA256SUMS.txt` exactly. If it differs, delete the file — do not install it.
 
 ### Install warnings (unsigned builds) — troubleshooting
@@ -79,7 +79,7 @@ guaranteed response time.
 Recent checks are **off by default**. If you turn them on, only a redacted
 snippet (no codes/numbers/emails) is kept on this device; turn the toggle
 off or press **Clear history** to erase. **Clear** also wipes the message,
-phone and feedback boxes. See [PRIVACY.md](PRIVACY.md).
+phone and feedback boxes. See [PRIVACY.md](../PRIVACY.md).
 
 ## 9. Updates
 Scam patterns change. There is no silent auto-update. Press
