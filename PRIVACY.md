@@ -113,7 +113,8 @@ for collecting your data.
 - **Recent checks:** off by default; if enabled, redacted snippets stay until you clear them or turn the toggle off.
 - **Feedback email:** kept in the developer's mailbox for at most **12 months**, then deleted, unless an ongoing conversation needs it longer.
 - **Consented training reports:** the public build cannot send them (no server deployed). If/when the API launches, this policy will be updated *before* launch with the exact retention period; reports will be reviewed by a human and never sold.
-- **Website/downloads:** hosted on GitHub Pages/GitHub Releases; GitHub may log IP addresses and downloads under GitHub's own privacy policy. ScamShield adds no analytics or trackers.
+- **Website/downloads:** hosted on GitHub Pages/GitHub Releases; GitHub may log IP addresses and downloads under GitHub's own privacy policy. ScamShield adds no analytics or trackers. The website's downloads counter asks GitHub's public API for the release download count (your browser contacts api.github.com; no cookies or identifiers are sent by ScamShield, and the count is cached on your device for a few hours). Website visit counting is not switched on; if privacy-friendly counting is added later, this policy will be updated first.
+- **Website reviews:** the review form has no server. It opens your own email app with the review pre-filled (or copies it); nothing is sent until you send that email. Reviews are moderated by the developer and published only with the consent ticked in the form; you can ask for removal at any time.
 
 ## 8. Your choices and rights
 - Erase on-device data any time: **Clear history**, turn recent checks off, or uninstall.
