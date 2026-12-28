@@ -110,11 +110,13 @@ document.querySelectorAll(".copy-btn").forEach(function(b){
  });
 });
 var ua=navigator.userAgent||"",platform="";
-if(/Android/i.test(ua))platform="android";
+if(/iPhone|iPad|iPod/i.test(ua))platform="ios";
+else if(/Android/i.test(ua))platform="android";
 else if(/Windows/i.test(ua))platform="windows";
 else if(/Macintosh|Mac OS X/i.test(ua))platform="mac";
 else if(/Linux/i.test(ua))platform="linux";
-if(platform){var card=document.querySelector('[data-platform="'+platform+'"]');if(card)card.classList.add("recommended");}
+if(platform){var card=document.querySelector('[data-platform="'+platform+'"]');if(card)card.classList.add("recommended");
+ if(platform==="windows"||platform==="mac"||platform==="linux"){var bc=document.querySelector('[data-platform="browser"]');if(bc)bc.classList.add("recommended");}}
 var themeBtn=document.getElementById("theme-toggle"),textBtn=document.getElementById("text-toggle");
 function applyDisplay(){
  var light=false,large=false;
@@ -148,6 +150,16 @@ thanksSubtitle=document.getElementById("thanks-subtitle"),
 thanksSteps=document.getElementById("thanks-steps"),
 thanksRetry=document.getElementById("thanks-retry");
 function installSteps(href){
+ if(/guard.*android.*\.apk/i.test(href))return[
+  ["Open the downloaded APK and tap Install.","Android may ask to allow installs from your browser, and Play Protect may warn because the build is debug-signed — only continue for this official download."],
+  ["Open ScamShield and tap Allow notification access.","Turn ON ScamShield in the list, then allow ScamShield notifications if asked."],
+  ["Test it safely.","Send yourself a scam-like test message from another phone, or wait for a real one: a quiet warning appears in the notification tab — no sound, no vibration."],
+  ["Safe messages stay silent.","Normal OTP and bank alerts should not warn. If one does, report it from the support section below."]];
+ if(/guard-.*\.zip/i.test(href))return[
+  ["Unzip the downloaded file.","Keep the unzipped folder — the browser loads Guard from it."],
+  ["Chrome/Edge: open chrome://extensions (Edge: edge://extensions), turn on Developer mode, tap Load unpacked, choose the folder.","Firefox: open about:debugging, This Firefox, Load Temporary Add-on, choose manifest.json in the folder."],
+  ["Pin the ScamShield icon to the toolbar.","The toolbar popup is the trusted check — a web page can fake a banner, it cannot fake the popup."],
+  ["Hover a risky link to see the warning.","Safe sites stay silent; high-risk clicks pause with a Go back (safe) button."]];
  if(/windows.*\.exe/i.test(href))return[
   ["Open the downloaded setup file.","It is the ScamShield installer for Windows."],
   ["If SmartScreen appears, choose More info, then Run anyway.","Only do this because you downloaded it from this official page."],
@@ -339,11 +351,33 @@ document.getElementById("rv-copy").addEventListener("click",function(){
 });
 })();
 
-/* Guard demo tabs */
-document.querySelectorAll('.tab[data-tab]').forEach(function(tab){
-  tab.addEventListener('click',function(){
-    document.querySelectorAll('.tab[data-tab]').forEach(function(t){t.classList.remove('active');t.setAttribute('aria-selected','false');});
-    tab.classList.add('active');tab.setAttribute('aria-selected','true');
-    document.querySelectorAll('.tab-panel').forEach(function(p){p.hidden = p.id !== tab.dataset.tab; if(p.hidden){var v=p.querySelector('video'); if(v) v.pause();}});
+/* Guard demo tabs: click + arrow-key navigation */
+(function(){
+  var tabs=Array.prototype.slice.call(document.querySelectorAll('.tab[data-tab]'));
+  function select(tab,focus){
+    tabs.forEach(function(t){var on=t===tab;t.classList.toggle('active',on);
+      t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;});
+    document.querySelectorAll('.tab-panel').forEach(function(p){
+      p.hidden=p.id!==tab.dataset.tab;
+      if(p.hidden){var v=p.querySelector('video');if(v)v.pause();}});
+    if(focus)tab.focus();
+  }
+  tabs.forEach(function(tab,i){
+    tab.addEventListener('click',function(){select(tab,false);});
+    tab.addEventListener('keydown',function(e){
+      var n=null;
+      if(e.key==='ArrowRight')n=(i+1)%tabs.length;
+      else if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;
+      else if(e.key==='Home')n=0;
+      else if(e.key==='End')n=tabs.length-1;
+      if(n!==null){e.preventDefault();select(tabs[n],true);}
+    });
   });
-});
+})();
+/* Clickjacking: GitHub Pages cannot send frame headers, so break out of frames.
+   If framing is blocked by the embedder, hide the page instead of showing a
+   clickable copy inside someone else's page. */
+if(window.top!==window.self){
+  try{window.top.location.replace(window.self.location.href);}
+  catch(e){document.documentElement.style.display='none';}
+}
