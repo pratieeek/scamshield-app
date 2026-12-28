@@ -384,7 +384,7 @@ if(window.top!==window.self){
 
 // v2.0 update banner: show once, remember dismissal on this device only.
 (function(){try{var b=document.getElementById('update-banner');if(!b)return;
-if(localStorage.getItem('scamshield-site-update-dismissed')==='2.0.0')return;
+if(localStorage.getItem('scamshield-site-update-dismissed')==='2.0.1')return;
 b.hidden=false;var d=document.getElementById('update-banner-dismiss');
 if(d)d.addEventListener('click',function(){b.hidden=true;
-try{localStorage.setItem('scamshield-site-update-dismissed','2.0.0');}catch(e){}});}catch(e){}})();
+try{localStorage.setItem('scamshield-site-update-dismissed','2.0.1');}catch(e){}});}catch(e){}})();

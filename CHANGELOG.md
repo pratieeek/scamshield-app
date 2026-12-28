@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.0.1 — user-test fixes (2026-12-28)
+- Mobile verdict auto-scrolls into view; legit bank SMS false alarm fixed; paste auto-checks; empty Check explains itself; extension battery timer fix; deferred scripts.
+- First release delivered through v2.0 opt-in update notifications.
+
 ## v2.0.0 — Guard unified + update notifications (2026-12-28)
 - Browser Guard + Android Guard + checker unified as v2.0. Opt-in weekly update check (version.json, off by default, quiet/dismissible). Older builds cannot be notified in-app.
 

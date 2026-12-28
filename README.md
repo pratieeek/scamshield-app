@@ -10,7 +10,7 @@ Paste a suspicious SMS, link, screenshot or job offer and get a
 **scam risk score (0–100)**, the red flags explained in plain English,
 and the safe next step — entirely on your device.
 
-[![Release](https://img.shields.io/badge/release-v2.0.0%20Guard-16a34a)](https://github.com/pratieeek/scamshield-app/releases/tag/v2.0.0)
+[![Release](https://img.shields.io/badge/release-v2.0.1%20Guard-16a34a)](https://github.com/pratieeek/scamshield-app/releases/tag/v2.0.1)
 [![Offline](https://img.shields.io/badge/offline-nothing%20uploaded-111827)](PRIVACY.md)
 [![Held-out](https://img.shields.io/badge/job--scam%20recall%2042%25%20%C2%B7%20held--out-blue)](#honest-results)
 
@@ -18,12 +18,12 @@ Built by **Prateek Rai** · International · Free to install and use
 
 <img src="images/scamshield-demo.gif" width="820" alt="ScamShield demo: paste a message, get a risk score with red flags">
 
-**[⬇ Download ScamShield Guard v2.0.0](https://github.com/pratieeek/scamshield-app/releases/tag/v2.0.0)**
+**[⬇ Download ScamShield Guard v2.0.1](https://github.com/pratieeek/scamshield-app/releases/tag/v2.0.1)**
 · **[User Guide](USER-GUIDE.md)** · **[Privacy](PRIVACY.md)** · **[Terms](TERMS.md)**
 
 </div>
 
-## What's new in v2.0.0 — ScamShield Guard
+## What's new in v2.0.1 — ScamShield Guard
 - **Update notifications (opt-in)**: turn on "Tell me about updates" and ScamShield checks weekly (tiny version.json, nothing about you sent) and tells you once per new version — banner/badge in browser, quiet notification on Android. Off by default. Older builds cannot be notified; update to v2.0 once.
 - **Browser Guard** (Chrome/Edge/Firefox zip): small top banner before risky clicks, high-risk click paused with Go back (safe), webmail scam scan, safe sites silent.
 - **Android Notification Guard** (APK, Android 8+, debug-signed): quiet warning in the notification tab — no sound, no vibration; share-to-check; no VIBRATE permission, INTERNET only for opt-in update check.
@@ -76,7 +76,7 @@ old hardware. No account, no uploads.
 | Linux | `scamshield-1.0.4-linux.AppImage` / `.deb` / `.tar.gz` | AppImage double-click; tarball install script below |
 
 All files are on the
-[v1.0.4 release](https://github.com/pratieeek/scamshield-app/releases/tag/v2.0.0).
+[v1.0.4 release](https://github.com/pratieeek/scamshield-app/releases/tag/v2.0.1).
 
 > ⚠️ **Unsigned builds — read before installing.** The Windows and
 > macOS builds are not code-signed yet (signing certificates and
@@ -92,7 +92,7 @@ All files are on the
 ## Install (Linux desktop app)
 
 1. Download `scamshield-1.0.4.tar.gz` (or `.zip`) from the
-   [latest release](https://github.com/pratieeek/scamshield-app/releases/tag/v2.0.0).
+   [latest release](https://github.com/pratieeek/scamshield-app/releases/tag/v2.0.1).
 2. Extract it, then:
 
 ```bash
@@ -148,7 +148,7 @@ on-device. See [PRIVACY.md](PRIVACY.md).
 verify through the official app/website you type yourself.
 
 **Windows / macOS / Android?** Unsigned builds are on the
-[v1.0.4 release](https://github.com/pratieeek/scamshield-app/releases/tag/v2.0.0)
+[v1.0.4 release](https://github.com/pratieeek/scamshield-app/releases/tag/v2.0.1)
 — see the unsigned-build warning in [Download](#download). Signed /
 store builds come later.
 
