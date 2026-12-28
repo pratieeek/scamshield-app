@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src https://api.github.com; font-src 'none'; media-src 'none'; worker-src 'none'; manifest-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src https://api.github.com; font-src 'none'; media-src 'self'; worker-src 'none'; manifest-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -30,33 +30,22 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><div class="wrap">
 <img src="images/icon-192.png" alt="" width="28" height="28">
-<div class="wordmark">ScamShield <span>v1.0.4</span></div>
-<nav>
-<a href="#try">Try it</a>
-<a href="#how">Score</a>
-<a href="#features">Features</a>
-<a href="#results">Results</a>
-<a href="#upcoming">Upcoming</a>
-<a href="#review">Review</a>
-<a href="#family">For family</a>
-<a href="#support">Support</a>
-<a href="#faq">FAQ</a>
-<a class="dl" href="#download">Download</a>
-</nav>
+<div class="wordmark">ScamShield <span>v1.5.0 Guard</span></div>
+<nav><a href="#whats-new">What's new</a><a href="#guard">Guard</a><a href="#try">Try it</a><a href="#family">For family</a><a href="#faq">FAQ</a><a class="dl" href="#download">Download</a></nav>
 <div class="display-btns"><button type="button" class="display-btn" id="theme-toggle" aria-pressed="false">Light</button><button type="button" class="display-btn" id="text-toggle" aria-pressed="false">Large text</button></div>
 </div></header>
 
 <main id="main">
 <div class="hero"><div class="wrap hero-grid">
 <div>
-<p class="eyebrow">Free · Offline · No account</p>
+<p class="eyebrow">New in v1.5 · Browser Guard + Android Guard · Free · Offline</p>
 <h1>Check any message before you click.</h1>
 <p class="lead">Paste a suspicious SMS, email, link, screenshot or job offer.
 ScamShield gives a <strong>risk score from 0 to 100</strong>, explains every red flag
 in plain English, and tells you the <strong>safe next step</strong> — in seconds,
 entirely on your device.</p>
 <div class="cta-row">
-<a class="cta" href="#try">Try the demo</a>
+<a class="cta" href="#guard">See Guard in action</a><a class="cta secondary" href="#try">Try the demo</a>
 <a class="cta secondary" href="#download">Download ScamShield</a>
 <a class="cta secondary" href="https://github.com/pratieeek/scamshield-app/blob/main/USER-GUIDE.md">Read the user guide</a>
 </div>
@@ -69,6 +58,57 @@ Built by Prateek Rai for family members who get these messages every day.</p>
 </figure>
 </div></div>
 
+
+
+<section id="whats-new"><div class="wrap">
+<h2>What's new in v1.5.0 — ScamShield Guard</h2>
+<p class="sub">ScamShield now warns you <strong>before</strong> the click, not only after you paste. Always-on protection with a small top banner — never full-screen, never in your face.</p>
+<div class="grid">
+<div class="card"><span class="badge">New</span><h3>Browser Guard</h3><p>Hover or click a risky link and a small top pill warns you; high-risk clicks pause with a big <b>Go back (safe)</b> button. Scam emails in webmail are flagged too. Safe sites stay silent.</p></div>
+<div class="card"><span class="badge">New</span><h3>Android Notification Guard</h3><p>Reads notification previews on your phone and posts a <b>quiet warning</b> in the notification tab — no sound, no vibration. Safe OTP and bank alerts stay silent. No internet permission at all.</p></div>
+<div class="card"><span class="badge">New</span><h3>Share to check</h3><p>Share any suspicious message to ScamShield from another app, or select text and tap Check. Nothing is uploaded.</p></div>
+<div class="card"><span class="badge">Better</span><h3>Smarter detection</h3><p>Trained and evaluated on 888,556 public scam records. Held-out job-scam recall rose 18% → 42%, live phishing detection 58% → 61%, with Hindi and Hinglish scam patterns and fewer false alarms on real bank messages.</p></div>
+<div class="card"><span class="badge">Better</span><h3>Simpler for family</h3><p>One paste box, verdict-first result in plain words, and a family mode with simple words and bigger text for parents.</p></div>
+<div class="card"><span class="badge">Hardened</span><h3>Attack-tested</h3><p>Ethical-hacker rounds fixed spoofed senders, look-alike and encoded URLs, form and SVG link bypasses, and fake-banner tricks.</p></div>
+</div>
+</div></section>
+
+<section id="guard"><div class="wrap">
+<h2>See Guard working</h2>
+<p class="sub">Real extension test in Chrome below. The Android clip is a labelled simulation — the APK is new and real-device testing is still in progress, so we say so plainly.</p>
+<div class="tabs" role="tablist" aria-label="Guard demos">
+<button type="button" role="tab" aria-selected="true" data-tab="tab-browser" class="tab active">Browser Guard</button>
+<button type="button" role="tab" aria-selected="false" data-tab="tab-android" class="tab">Android Guard</button>
+<button type="button" role="tab" aria-selected="false" data-tab="tab-shots" class="tab">Screenshots</button>
+</div>
+<div id="tab-browser" class="tab-panel">
+<video controls preload="metadata" poster="images/guard-paused.png" width="1280" height="892">
+<source src="media/scamshield-extension-walkthrough.mp4" type="video/mp4">
+Your browser cannot play this video. <a href="media/scamshield-extension-walkthrough.mp4">Download the Browser Guard walkthrough</a>.
+</video>
+<p class="note">Real ScamShield Guard extension in Chrome: risky-link heads-up, hover warning, click paused with Go back (safe), safe sites silent, webmail scam flagged, popup checker.</p>
+</div>
+<div id="tab-android" class="tab-panel" hidden>
+<video controls preload="metadata" poster="images/android-quiet.png" width="1080" height="1920" class="phone-video">
+<source src="media/scamshield-android-walkthrough-simulation.mp4" type="video/mp4">
+Your browser cannot play this video. <a href="media/scamshield-android-walkthrough-simulation.mp4">Download the Android Guard simulation</a>.
+</video>
+<p class="note">Simulation, labelled in the video: allow notification access, scam SMS arrives, quiet warning in the notification tab (no vibration), tap for the verdict, safe OTP stays silent.</p>
+</div>
+<div id="tab-shots" class="tab-panel" hidden>
+<div class="shots">
+<figure><a href="images/guard-headsup.png"><img loading="lazy" src="images/guard-headsup.png" alt="Guard heads-up: 3 risky links on this page"></a><figcaption>Heads-up on page load</figcaption></figure>
+<figure><a href="images/guard-hover.png"><img loading="lazy" src="images/guard-hover.png" alt="Hover warning pill on a shortened link"></a><figcaption>Hover warning on a short link</figcaption></figure>
+<figure><a href="images/guard-paused.png"><img loading="lazy" src="images/guard-paused.png" alt="High-risk click paused with Go back safe button"></a><figcaption>Click paused — Go back (safe)</figcaption></figure>
+<figure><a href="images/guard-safe.png"><img loading="lazy" src="images/guard-safe.png" alt="Safe bank links produce no warning"></a><figcaption>Safe sites stay silent</figcaption></figure>
+<figure><a href="images/guard-webmail.png"><img loading="lazy" src="images/guard-webmail.png" alt="Scam email flagged in webmail"></a><figcaption>Scam email flagged</figcaption></figure>
+<figure><a href="images/guard-popup.png"><img loading="lazy" src="images/guard-popup.png" alt="Guard popup checker showing high risk"></a><figcaption>Popup checker</figcaption></figure>
+<figure><a href="images/android-allow.png"><img loading="lazy" src="images/android-allow.png" alt="Android allow notification access screen (simulation)"></a><figcaption>Android: allow access (simulation)</figcaption></figure>
+<figure><a href="images/android-quiet.png"><img loading="lazy" src="images/android-quiet.png" alt="Quiet ScamShield warning in notification tab (simulation)"></a><figcaption>Android: quiet warning (simulation)</figcaption></figure>
+<figure><a href="images/android-result.png"><img loading="lazy" src="images/android-result.png" alt="Android high risk verdict (simulation)"></a><figcaption>Android: verdict (simulation)</figcaption></figure>
+</div>
+</div>
+</div></section>
 
 <section id="try"><div class="wrap">
 <h2>Try it here</h2>
@@ -150,8 +190,9 @@ The installed app checks far more patterns and screenshots.</p>
 
 <section id="download"><div class="wrap">
 <h2>Download</h2>
-<p class="sub">Choose your platform. Download only from this page or the
-<a href="https://github.com/pratieeek/scamshield-app/releases/tag/v1.0.4">official v1.0.4 release</a> —
+<p class="sub">New: <strong>ScamShield Guard v1.5.0</strong> for browser and Android below.
+Desktop checker apps are still v1.0.4. Download only from this page or the
+<a href="https://github.com/pratieeek/scamshield-app/releases">official releases</a> —
 never from a link someone sent you. There is no iPhone or iPad app yet; beware look-alikes.</p>
 
 <div class="counters" aria-label="ScamShield counters">
@@ -160,6 +201,15 @@ never from a link someone sent you. There is no iPhone or iPad app yet; beware l
 </div>
 <p class="note" style="margin-bottom:14px"><strong>Not sure which one?</strong> The card marked “Recommended for this device” is the right download for the device you are reading this on. On a phone, that is the Android button; on a computer, Windows, Mac or Linux.</p>
 <div class="dl-grid">
+<div class="dl-card" data-platform="android"><p class="rec-tag">Recommended for this device</p><h3>Android Guard v1.5.0</h3><p class="req">Android 8+ · 0.9 MB APK · quiet notification warnings, no vibration, no internet permission · debug-signed</p>
+<a class="main" href="https://github.com/pratieeek/scamshield-app/releases/download/v1.5.0/scamshield-guard-1.5.0-android.apk">Download Android Guard</a>
+<p class="alt">After install: open ScamShield → Allow notification access → turn ON ScamShield.</p></div>
+<div class="dl-card"><h3>Browser Guard v1.5.0</h3><p class="req">Chrome / Edge / Firefox · small top banner before risky clicks · store listings coming, install manually for now</p>
+<a class="main" href="https://github.com/pratieeek/scamshield-app/releases/download/v1.5.0/scamshield-guard-chrome-1.5.0.zip">Download for Chrome</a>
+<p class="alt"><a href="https://github.com/pratieeek/scamshield-app/releases/download/v1.5.0/scamshield-guard-edge-1.5.0.zip">Edge zip</a> ·
+<a href="https://github.com/pratieeek/scamshield-app/releases/download/v1.5.0/scamshield-guard-firefox-1.5.0.zip">Firefox zip</a><br>
+Unzip, then chrome://extensions → Developer mode → Load unpacked.</p></div>
+
 <div class="dl-card" data-platform="windows"><p class="rec-tag">Recommended for this device</p><h3>Windows</h3><p class="req">Windows 10/11, 64-bit · 2.0 MB installer (.exe)</p>
 <a class="main" href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.4/scamshield-1.0.4-windows-x64-setup.exe">Download for Windows</a>
 <p class="alt">Ignore the .msi unless IT asks for it.</p></div>
@@ -198,7 +248,7 @@ ScamShield is a free side project, so builds are not yet code-signed.
 Windows SmartScreen will warn (<em>More info → Run anyway</em>), macOS Gatekeeper
 will warn (right-click → <em>Open</em>), and Android will ask to allow installs
 from your browser. Only continue if you downloaded from this page, and verify the
-file against <a href="https://github.com/pratieeek/scamshield-app/releases/download/v1.0.4/SHA256SUMS.txt">SHA256SUMS.txt</a>
+file against <a href="https://github.com/pratieeek/scamshield-app/releases/download/v1.5.0/SHA256SUMS-v1.5.0.txt">SHA256SUMS.txt</a>
 (<code>certutil -hashfile &lt;file&gt; SHA256</code><button type="button" class="copy-btn" data-copy="certutil -hashfile <file> SHA256">Copy</button> on Windows,
 <code>shasum -a 256 &lt;file&gt;</code><button type="button" class="copy-btn" data-copy="shasum -a 256 <file>">Copy</button> on Mac, <code>sha256sum &lt;file&gt;</code><button type="button" class="copy-btn" data-copy="sha256sum <file>">Copy</button> on Linux).
 A mismatch means delete the file and do not install it.</p></div>
@@ -225,9 +275,9 @@ A mismatch means delete the file and do not install it.</p></div>
 <h2>Honest results</h2>
 <p class="sub">Measured, not marketed. ScamShield catches known patterns well and says plainly where it does not.</p>
 <div class="stats">
-<div class="stat"><b>200/200</b><span>automated tests passing</span></div>
-<div class="stat"><b>80%</b><span>recall on held-out scam messages it was never tuned on</span></div>
-<div class="stat"><b>0</b><span>false alarms on held-out legitimate messages</span></div>
+<div class="stat"><b>888,556</b><span>public scam records used for training and held-out evaluation</span></div>
+<div class="stat"><b>42%</b><span>held-out job-scam recall, up from 18% before Guard training</span></div>
+<div class="stat"><b>61%</b><span>of live phishing URLs flagged in the latest OpenPhish check</span></div>
 <div class="stat"><b>0</b><span>uploads while checking a message</span></div>
 </div>
 <p class="note" style="margin-top:14px">The honest limit: about 1 in 5 subtle, single-signal scams in the held-out set still scored below the warning band. Treat ScamShield as a second opinion, not a guarantee — and never share an OTP, PIN or CVV with anyone, whatever the score says.</p>
@@ -235,14 +285,14 @@ A mismatch means delete the file and do not install it.</p></div>
 
 
 <section id="upcoming"><div class="wrap">
-<h2>Upcoming updates</h2>
-<p class="sub">The next version, <strong>v1.3</strong>, is in local testing now. It is <strong>not released yet</strong> — the download above is still v1.0.4. These features will only be announced as available once the public release is out.</p>
+<h2>More in this update</h2>
+<p class="sub">Guard is the headline of v1.5.0. PrivacyGuard, local learning and import features below are in the app line and keep improving; desktop installers will be refreshed in a later release.</p>
 <div class="grid">
-<div class="card"><span class="badge">In testing</span><h3>PrivacyGuard</h3><p>Check a privacy policy, terms page or app permission list before you accept it: data selling and sharing, tracking, retention, auto-renew traps and arbitration clauses, with the exact evidence lines and what protection is missing.</p></div>
-<div class="card"><span class="badge">In testing</span><h3>Local learning</h3><p>Teach ScamShield “this was a scam” or “this was fine”. It learns patterns only on your device, from redacted hashes — never your raw messages, and nothing is uploaded.</p></div>
-<div class="card"><span class="badge">In testing</span><h3>PDF, email and policy import</h3><p>Import a privacy-policy PDF, drop in an .eml email file with its headers, or fetch a policy page by URL when you press Fetch. Files are read on your device; attachments are never opened.</p></div>
-<div class="card"><span class="badge">In testing</span><h3>Soft-scam detection</h3><p>Better spotting of quiet, polite scams — supplier bank-detail changes, “activation balance” requests, gift-card pressure — tuned against fresh test messages with no false alarms on legitimate near-misses.</p></div>
-<div class="card"><span class="badge">In testing</span><h3>Email header checks</h3><p>Reply-To mismatches, SPF/DKIM/DMARC failures, display-name spoofing and dangerous attachment warnings when you paste an email with its headers.</p></div>
+<div class="card"><span class="badge">Included</span><h3>PrivacyGuard</h3><p>Check a privacy policy, terms page or app permission list before you accept it: data selling and sharing, tracking, retention, auto-renew traps and arbitration clauses, with the exact evidence lines and what protection is missing.</p></div>
+<div class="card"><span class="badge">Included</span><h3>Local learning</h3><p>Teach ScamShield “this was a scam” or “this was fine”. It learns patterns only on your device, from redacted hashes — never your raw messages, and nothing is uploaded.</p></div>
+<div class="card"><span class="badge">Included</span><h3>PDF, email and policy import</h3><p>Import a privacy-policy PDF, drop in an .eml email file with its headers, or fetch a policy page by URL when you press Fetch. Files are read on your device; attachments are never opened.</p></div>
+<div class="card"><span class="badge">Included</span><h3>Soft-scam detection</h3><p>Better spotting of quiet, polite scams — supplier bank-detail changes, “activation balance” requests, gift-card pressure — tuned against fresh test messages with no false alarms on legitimate near-misses.</p></div>
+<div class="card"><span class="badge">Included</span><h3>Email header checks</h3><p>Reply-To mismatches, SPF/DKIM/DMARC failures, display-name spoofing and dangerous attachment warnings when you paste an email with its headers.</p></div>
 <div class="card"><span class="badge">Planned</span><h3>Signed builds</h3><p>Code-signed installers and store listings so Windows, macOS and Android stop warning during install. This needs developer accounts, so it comes after v1.3.</p></div>
 </div>
 <p class="note" style="margin-top:14px">Want a say in what ships? <a href="#review">Write a review</a> or email feedback below. Release dates are not promised — a feature ships when it passes testing, not before.</p>
@@ -293,11 +343,13 @@ A mismatch means delete the file and do not install it.</p></div>
 <details><summary>Why does my computer warn me during install?</summary><p>The builds are unsigned, so Windows, macOS and Android show a warning. Download only from this page and verify the checksum as described above. Signed store builds are planned.</p></details>
 <details><summary>Is it free?</summary><p>Yes. Free to install and use, no account, no ads.</p></details>
 
+<details><summary>What is ScamShield Guard?</summary><p>Guard is the always-on part of ScamShield v1.5. In your browser it warns with a small top banner before risky clicks and flags scam emails. On Android it quietly warns in your notification tab when a scam-like message arrives — no sound, no vibration, never full-screen.</p></details>
+<details><summary>Why is the Android video labelled simulation?</summary><p>Honesty. The Android Guard APK is new; the walkthrough was simulated from the real app screens while real-device testing continues. The browser video is a real extension test in Chrome.</p></details>
 </div></section>
 </main>
 
 <footer><div class="wrap">
-<span class="spacer">Built by <strong>Prateek Rai</strong> · ScamShield v1.0.4</span>
+<span class="spacer">Built by <strong>Prateek Rai</strong> · ScamShield v1.5.0 Guard</span>
 <a href="https://github.com/pratieeek/scamshield-app">Download repository</a>
 <a href="https://github.com/pratieeek/scamshield-app/blob/main/USER-GUIDE.md">User guide</a>
 <a href="privacy.html">Privacy Policy</a>

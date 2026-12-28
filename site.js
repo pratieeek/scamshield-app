@@ -338,3 +338,12 @@ document.getElementById("rv-copy").addEventListener("click",function(){
   }else{fail("Copy is not available in this browser — select the review text and copy it manually.");}
 });
 })();
+
+/* Guard demo tabs */
+document.querySelectorAll('.tab[data-tab]').forEach(function(tab){
+  tab.addEventListener('click',function(){
+    document.querySelectorAll('.tab[data-tab]').forEach(function(t){t.classList.remove('active');t.setAttribute('aria-selected','false');});
+    tab.classList.add('active');tab.setAttribute('aria-selected','true');
+    document.querySelectorAll('.tab-panel').forEach(function(p){p.hidden = p.id !== tab.dataset.tab; if(p.hidden){var v=p.querySelector('video'); if(v) v.pause();}});
+  });
+});

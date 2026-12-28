@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.5.0 — ScamShield Guard (2026-12-28)
+- Browser Guard extension + Android Notification Guard (quiet, no vibration), share-to-check, family mode, Hindi/Hinglish patterns.
+- Trained/evaluated on 888,556 public records; held-out job-scam recall 42%, live phishing 61%.
+- Android APK debug-signed; extension manual install until store listings. Desktop installers still v1.0.4.
+
+
 ## v1.0.4 — security audit fixes (2026-12-26)
 
 - Ethical-hacker audit of our own app/server/website: fixed Linux
