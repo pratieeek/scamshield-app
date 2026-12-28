@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src https://api.github.com; font-src 'none'; media-src 'self'; worker-src 'none'; manifest-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; script-src 'self' https://gc.zgo.at; img-src 'self' data: https://scamshield.goatcounter.com; connect-src https://api.github.com https://scamshield.goatcounter.com; font-src 'none'; media-src 'self'; worker-src 'none'; manifest-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,11 +17,8 @@
 <meta name="theme-color" content="#101214">
 <link rel="icon" href="images/icon-192.png">
 <!--
-  Analytics: no trackers or cookies. The downloads counter queries the
-  public GitHub API (api.github.com) for release asset download counts.
-  A visits counter needs a privacy-friendly analytics account (e.g.
-  GoatCounter) created by the site owner; until then the visits slot shows
-  an honest placeholder instead of a fake number. Disclose any future
+  Analytics: GoatCounter visit counting (no cookies, no personal data);
+  downloads counter queries GitHub API.
   endpoint in the privacy policy and CSP before enabling it.
 -->
 <link rel="stylesheet" href="site.css">
@@ -206,7 +203,7 @@ never from a link someone sent you. There is no iPhone or iPad app yet; beware l
 
 <div class="counters" aria-label="ScamShield counters">
 <div class="counter"><b id="dl-count">61</b><span>installer downloads</span><span class="src" id="dl-src">From GitHub Releases, all versions. Includes test downloads — not unique users.</span></div>
-<div class="counter"><b id="visit-count">—</b><span>website visits</span><span class="src">Visit counting is not switched on yet. It needs a privacy-friendly analytics account (GoatCounter) — no fake number is shown.</span></div>
+<div class="counter"><b id="visit-count">—</b><span>website visits</span><span class="src">Privacy-friendly counting by GoatCounter — no cookies, no personal data. Cached, updates every few hours.</span></div>
 </div>
 <p class="note" style="margin-bottom:14px"><strong>Not sure which one?</strong> The card marked “Recommended for this device” is the right download for the device you are reading this on. On a phone, that is the Android button; on a computer, Windows, Mac or Linux.</p>
 <div class="dl-grid">
@@ -345,7 +342,7 @@ A mismatch means delete the file and do not install it.</p></div>
 
 <section id="faq"><div class="wrap">
 <h2>FAQ</h2>
-<details><summary>Does ScamShield upload my messages?</summary><p>No. Checking runs entirely on your device and works offline. The only network use is the opt-in weekly update check (off by default) that sends no message or user data, plus the optional scam-domain list in the browser extension. This web page loads no trackers or cookies. It stores only your Light / Large text choice, a cached downloads count and a review rate-limit timestamp in your browser's local storage. Its downloads counter asks GitHub for the public release download count (GitHub sees your IP address for that request, as with any web request), and visit counting is not switched on. See the <a href="privacy.html">privacy policy</a>.</p></details>
+<details><summary>Does ScamShield upload my messages?</summary><p>No. Checking runs entirely on your device and works offline. The only network use is the opt-in weekly update check (off by default) that sends no message or user data, plus the optional scam-domain list in the browser extension. This web page uses GoatCounter, a privacy-friendly visit counter with no cookies and no personal data, so we can see how many people visit. It stores only your Light / Large text choice, a cached downloads count and a review rate-limit timestamp in your browser's local storage. Its downloads counter asks GitHub for the public release download count (GitHub sees your IP address for that request, as with any web request), and the visit counter asks GoatCounter for the public total. See the <a href="privacy.html">privacy policy</a>.</p></details>
 <details><summary>How is this different from Gmail or Outlook spam filters?</summary><p>They filter your inbox. ScamShield checks anything you paste — SMS, WhatsApp, email, a screenshot, a job offer — and explains the red flags in simple words, which helps most for family members and less technical users.</p></details>
 <details><summary>Can it guarantee a message is safe?</summary><p>No tool can. New or subtle scams may score low. Always verify through the official app or website you type yourself — never through a link in the message.</p></details>
 <details><summary>Why does my computer warn me during install?</summary><p>The builds are unsigned, so Windows, macOS and Android show a warning. Download only from this page and verify the checksum as described above. Signed store builds are planned.</p></details>
@@ -364,10 +361,11 @@ A mismatch means delete the file and do not install it.</p></div>
 <a href="privacy.html">Privacy Policy</a>
 <a href="terms.html">Terms &amp; Conditions</a>
 </div>
-<div class="wrap" style="margin-top:10px"><span>Never share OTP, PIN or CVV with anyone. No analytics or cookies on this page; the downloads counter queries GitHub's public API; your Light / Large text choice, the cached count and a review timestamp are stored only on your device.</span></div>
+<div class="wrap" style="margin-top:10px"><span>Never share OTP, PIN or CVV with anyone. Visit counting by GoatCounter (no cookies, no personal data); the downloads counter queries GitHub's public API; your Light / Large text choice, the cached count and a review timestamp are stored only on your device.</span></div>
 </footer>
 
 <div class="mobile-bar" aria-label="Quick actions"><a class="mb-main" href="#download">Download free</a><a href="#try">Try demo</a></div>
 <script src="site.js" defer></script>
+<script data-goatcounter="https://scamshield.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

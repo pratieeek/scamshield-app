@@ -388,3 +388,10 @@ if(localStorage.getItem('scamshield-site-update-dismissed')==='2.0.1')return;
 b.hidden=false;var d=document.getElementById('update-banner-dismiss');
 if(d)d.addEventListener('click',function(){b.hidden=true;
 try{localStorage.setItem('scamshield-site-update-dismissed','2.0.1');}catch(e){}});}catch(e){}})();
+
+/* website visits: GoatCounter public total, no cookies/personal data */
+(function(){var el=document.getElementById("visit-count");if(!el)return;
+fetch("https://scamshield.goatcounter.com/counter/TOTAL.json",{credentials:"omit",referrerPolicy:"no-referrer"})
+.then(function(r){return r.ok?r.json():null}).then(function(d){
+if(d&&d.count!=null){var n=parseInt(String(d.count).replace(/[^0-9]/g,""),10);
+if(!isNaN(n))el.textContent=n.toLocaleString("en-IN");}}).catch(function(){});})();
