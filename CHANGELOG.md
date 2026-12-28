@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.0.0 — Guard unified + update notifications (2026-12-28)
+- Browser Guard + Android Guard + checker unified as v2.0. Opt-in weekly update check (version.json, off by default, quiet/dismissible). Older builds cannot be notified in-app.
+
 ## v1.5.0 — ScamShield Guard (2026-12-28)
 - Browser Guard extension + Android Notification Guard (quiet, no vibration), share-to-check, family mode, Hindi/Hinglish patterns.
 - Trained/evaluated on 888,556 public records; held-out job-scam recall 42%, live phishing 61%.
