@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.0.2 — Android install fix (2026-12-31)
+- Fixed: Android app would not install on Android 14+ phones (including ColorOS 17) — "App not installed". The v2.0.0/v2.0.1 APK was missing its min/target SDK declaration, so modern Android blocked it. v2.0.2 declares minSdk 26 / targetSdk 34 and installs normally (Android 8+).
+- Same signing key as before, so existing installs update in place.
+- Browser extension bumped to 2.0.2 to match. Desktop installers remain v2.0.1 for now.
+
 ## v2.0.1 — user-test fixes (2026-12-28)
 - Mobile verdict auto-scrolls into view; legit bank SMS false alarm fixed; paste auto-checks; empty Check explains itself; extension battery timer fix; deferred scripts.
 - First release delivered through v2.0 opt-in update notifications.

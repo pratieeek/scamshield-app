@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "version": "2.0.1",
-  "released": "2026-12-28",
-  "notes": "User-test fixes: verdict scrolls into view on mobile, legit bank SMS false alarm fixed, paste auto-checks, extension battery fix.",
+  "version": "2.0.2",
+  "released": "2026-12-31",
+  "notes": "Android install fix: app now installs on Android 14+ phones including ColorOS 17. Browser Guard bumped to match.",
   "website": "https://pratieeek.github.io/scamshield-app/",
   "releases": "https://github.com/pratieeek/scamshield-app/releases"
 }

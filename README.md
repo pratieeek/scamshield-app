@@ -10,7 +10,7 @@ Paste a suspicious SMS, link, screenshot or job offer and get a
 **warning score (0–100)**, the red flags explained in plain English,
 and the safe next step — on your device.
 
-[![Release](https://img.shields.io/badge/release-v2.0.1-16a34a)](https://github.com/pratieeek/scamshield-app/releases/tag/v2.0.1)
+[![Release](https://img.shields.io/badge/release-v2.0.2-16a34a)](https://github.com/pratieeek/scamshield-app/releases/tag/v2.0.2)
 [![Offline](https://img.shields.io/badge/offline-nothing%20uploaded-111827)](PRIVACY.md)
 [![Website](https://img.shields.io/badge/website-live-blue)](https://pratieeek.github.io/scamshield-app/)
 
@@ -18,7 +18,7 @@ Built by **Prateek** · International · Free to install and use
 
 <img src="images/scamshield-demo.gif" width="820" alt="ScamShield demo: paste a message, get a warning score with red flags">
 
-**[⬇ Download v2.0.1](https://github.com/pratieeek/scamshield-app/releases/tag/v2.0.1)**
+**[⬇ Download v2.0.2](https://github.com/pratieeek/scamshield-app/releases/tag/v2.0.2)**
 · **[Website](https://pratieeek.github.io/scamshield-app/)**
 · **[User Guide](USER-GUIDE.md)** · **[Privacy](PRIVACY.md)** · **[Terms](TERMS.md)**
 
@@ -28,7 +28,14 @@ Built by **Prateek** · International · Free to install and use
 > screenshots only. The ScamShield source code is kept in a private
 > repository.
 
-## What's new in v2.0.1
+## What's new in v2.0.2
+
+- **Android install fixed** — v2.0.0/v2.0.1 would not install on
+  Android 14+ phones (including ColorOS 17): "App not installed".
+  The APK was missing its min/target SDK declaration. v2.0.2 fixes
+  it (minSdk 26 / targetSdk 34, Android 8+), same signing key, so
+  existing installs update in place. Browser Guard bumped to 2.0.2
+  to match; desktop installers remain v2.0.1 for now.
 
 - **Desktop app updated to v2.0.1** — Windows, macOS and Linux
   installers now match Android and browser: simple one-box UI,
@@ -44,7 +51,7 @@ Built by **Prateek** · International · Free to install and use
   "Tell me about updates" and ScamShield checks weekly (tiny
   `version.json`, nothing about you sent) and tells you once per new
   version. No silent auto-update. Older builds cannot be notified —
-  update to v2.0.1 once manually.
+  update to v2.0.2 once manually.
 - **Detection** trained/evaluated on 888,556 public records:
   held-out job-scam recall 18% → 42%, phishing-URL recall 65.6%,
   Hindi/Hinglish patterns, legitimate bank SMS false alarm fixed.
@@ -55,9 +62,9 @@ Built by **Prateek** · International · Free to install and use
 ## Store status
 
 - **Firefox Add-ons**: ScamShield Guard v2.0.1 submitted, awaiting review.
-- **Microsoft Edge Add-ons**: submission in progress.
+- **Microsoft Edge Add-ons**: live (v2.0.1 listing; v2.0.2 zip below).
 - Until store listings go live, install the browser zips from the
-  [v2.0.1 release](https://github.com/pratieeek/scamshield-app/releases/tag/v2.0.1)
+  [v2.0.2 release](https://github.com/pratieeek/scamshield-app/releases/tag/v2.0.2)
   (developer mode / load unpacked).
 
 ## Why ScamShield?
@@ -88,10 +95,11 @@ old hardware. No account, no uploads.
 |---|---|
 | ![ScamShield empty state](images/scamshield-empty.png) | ![ScamShield result](images/scamshield-app.png) |
 
-## Download v2.0.1
+## Download v2.0.2 (desktop v2.0.1)
 
-All files: **[v2.0.1 release](https://github.com/pratieeek/scamshield-app/releases/tag/v2.0.1)**
-(checksums in `SHA256SUMS-v2.0.1.txt`).
+Android/browser files: **[v2.0.2 release](https://github.com/pratieeek/scamshield-app/releases/tag/v2.0.2)**
+(checksums in `SHA256SUMS-v2.0.2.txt`). Desktop installers:
+**[v2.0.1 release](https://github.com/pratieeek/scamshield-app/releases/tag/v2.0.1)**.
 
 | Platform | File | Notes |
 |---|---|---|
@@ -99,10 +107,10 @@ All files: **[v2.0.1 release](https://github.com/pratieeek/scamshield-app/releas
 | macOS (Apple Silicon) | `ScamShield_2.0.1_aarch64.dmg` | **Unsigned / not notarised** |
 | macOS (Intel) | `ScamShield_2.0.1_x64.dmg` | **Unsigned / not notarised** |
 | Linux (64-bit) | `ScamShield_2.0.1_amd64.AppImage` / `ScamShield_2.0.1_amd64.deb` | AppImage: make executable, double-click |
-| Android 8+ | `scamshield-guard-2.0.1-android.apk` | Debug-signed, not a Play Store build |
-| Chrome | `scamshield-guard-chrome-2.0.1.zip` | Load unpacked (developer mode) |
-| Edge | `scamshield-guard-edge-2.0.1.zip` | Store submission in progress |
-| Firefox | `scamshield-guard-firefox-2.0.1.zip` | Submitted to Firefox Add-ons, awaiting review |
+| Android 8+ | `scamshield-guard-2.0.2-android.apk` | Debug-signed, not a Play Store build |
+| Chrome | `scamshield-guard-chrome-2.0.2.zip` | Load unpacked (developer mode) |
+| Edge | `scamshield-guard-edge-2.0.2.zip` | Live on Edge Add-ons (v2.0.1 listing) |
+| Firefox | `scamshield-guard-firefox-2.0.2.zip` | Submitted to Firefox Add-ons, awaiting review |
 
 > ⚠️ **Unsigned builds — read before installing.** Windows/macOS
 > builds are not code-signed yet, and the Android APK is not from
